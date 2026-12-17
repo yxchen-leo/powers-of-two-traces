@@ -1,0 +1,20 @@
+{
+  "statement": {
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/a432b9431d54cbdfc8fdb692590c8ec09f206f13/statements/mo-484017.lean",
+    "sha256": "2170b8999055eb3ebb026a6e5608923094a7b0f4c3a66e66bd4f450cefbca519",
+    "git_blob": "c06d9a05e619fd3a0f69ebbec23169894416d737",
+    "pull_request": "https://github.com/lefttosolve2/open-math-agents/pull/187424",
+    "corresponding_file": "lean/PowersSpec.lean",
+    "comparison": "The source agrees after the opening documentation block, with theorem main changed to def Target : Prop := and the placeholder proof removed. The introductory documentation is adapted.",
+    "normalized_body_sha256_LF": "237ff8fe8f8280de98481c59e55296c6bdef0accb7126152cfbe29f13fcaf7ba"
+  },
+  "proof": {
+    "url": "https://github.com/lefttosolve2/open-math-agents/blob/a432b9431d54cbdfc8fdb692590c8ec09f206f13/proofs/mo-484017.lean",
+    "sha256": "52c3be2a67de7d2a8e91cba09e83bf230ec531d3c4471da2837d6009ffdaeff9",
+    "git_blob": "d97f65b396cdf3dddbd92057bbbae9091b8e036e",
+    "pull_request": "https://github.com/lefttosolve2/open-math-agents/pull/303536",
+    "corresponding_file": "lean/DyadicTrace.lean",
+    "comparison": "The text agrees up to the local statement import, the adaptation comment, and replacing the type_of% reference by Target.",
+    "normalized_source_sha256_LF": "64a757f67103e3fd19707135f67b8226b70d46e7ab0027bbde44b7838648ce2e"
+  }
+}

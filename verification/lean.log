@@ -1,0 +1,14 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+PINNED 9 Git revisions including Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+COMPILE PowersSpec
+COMPILE DyadicTrace
+COMPILE PowersOfTwo
+COMPILE Challenge
+COMPILE Solution
+COMPILE Audit
+AXIOMS PowersOfTwoClaim.conservative Classical.choice Quot.sound propext
+AXIOMS DyadicTrace.internalize Classical.choice Quot.sound propext
+AXIOMS OMA.disproof Classical.choice Quot.sound propext
+MATCH PowersOfTwoClaim.conservative
+REPLAY leanchecker -v --fresh Audit
+PASS fresh replay including the solution and its dependency closure

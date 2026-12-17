@@ -1,0 +1,4 @@
+Binary carry checks 24310, including the empty list
+100 integer lifts with coprime index, 8100 sample quotient and monoid checks
+Finite splitting matched direct evaluation on all 4096 truth tables
+PASS computation output agrees with the checked-in values

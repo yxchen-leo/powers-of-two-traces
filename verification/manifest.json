@@ -1,0 +1,48 @@
+{
+  "title": "Parameter-free traces on finitely generated multiplicative monoids",
+  "version": "1.0.0",
+  "date": "2026-12-18",
+  "repository": "https://github.com/yxchen-leo/powers-of-two-traces",
+  "tag": "v1.0.0",
+  "paper": "output/pdf/PowersOfTwo.pdf",
+  "pages": 10,
+  "pdf_sha256": "b3f45d432d45657b943981bd9e25ee28d3b72ff86df44d6f0c39f19025462bc9",
+  "paper_source": "paper/main.tex",
+  "engine": "Tectonic 0.17.0+20260731",
+  "python": "3.13.13",
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "local_modules": 6,
+  "upstream_modules": 0,
+  "pinned_packages": 9,
+  "proof": "lean/Solution.lean",
+  "specification": "lean/Challenge.lean",
+  "specification_placeholders": 1,
+  "theorem_types": [
+    "PowersOfTwoClaim.conservative"
+  ],
+  "axiom_audit": [
+    "PowersOfTwoClaim.conservative",
+    "DyadicTrace.internalize",
+    "OMA.disproof"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "proof_check": "Direct Lean build in a clean object directory, type comparison across separate environments, axiom audit, leanchecker -v --fresh Audit",
+  "started_utc": "2026-12-17T22:40:25+00:00",
+  "completed_utc": "2026-12-17T22:47:34+00:00",
+  "scope": "The parameter-free case of Theorem 2.2, in the relational languages of the original question.",
+  "limits": "The formal statement asks if an additional relation exists. Its negation is the positive conservative embedding result. The arbitrary-parameter extension and the general monoid classification are proved on paper.",
+  "records": [
+    "verification/lean.log",
+    "verification/paper.log",
+    "verification/computations.log",
+    "verification/provenance.json"
+  ],
+  "integrity": "verification/SHA256SUMS",
+  "ci": "Python quick checks only",
+  "review": "Agent-reviewed. No independent peer review claimed."
+}

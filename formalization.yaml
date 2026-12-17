@@ -1,0 +1,95 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Parameter-free traces on finitely generated multiplicative monoids
+  description: We characterize parameter-free traces on finitely generated multiplicative submonoids of the
+    complex numbers in the restricted addition and multiplication graphs. Infinite units require an
+    independence condition as well as a symmetry test.
+  authors:
+    - Chen Yanxi
+  license: Apache-2.0
+  responsible_maintainers:
+    - Chen Yanxi
+sources:
+  - title: Parameter-free traces on finitely generated multiplicative monoids
+    authors:
+      - Chen Yanxi
+    id: output/pdf/PowersOfTwo.pdf
+    type: paper
+    relationship: formalizes
+    location: The parameter-free case of Theorem 2.2, in the relational languages of the original question.
+    note: The manuscript is excluded from the software license. See the alignment and scope limitations.
+  - title: Are the natural powers of two conservatively embedded in the complex field?
+    authors:
+      - Noah Schweber
+    id: https://mathoverflow.net/questions/484017
+    type: web discussion
+    relationship: adapts
+    note: The internal language contains two restricted ternary graphs and equality.
+related_formalizations:
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/158865
+    relationship: other
+    note: Earlier formalization of the question by AIagentPRO78.
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/187424
+    relationship: adapts
+    note: The merged problem statement contributed by deepqntm.
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/303536
+    relationship: adapts
+    note: Earlier public Lean proof by the same contributor at the commit recorded in HISTORY.md.
+classification:
+  arxiv:
+    - math.LO
+  msc2020:
+    - 03C60
+    - 03C10
+    - 11D61
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models:
+        - gpt-6.3-astra
+        - GPT-6
+      tool_setup: Lean 4.33.1, Mathlib, leanchecker, Python and TeX.
+  notes: The earlier project record identifies gpt-6.3-astra. The standalone edition used OpenAI Codex
+    (GPT-6). AI assistance was extensive in research, proof development, computation, writing and
+    verification. See docs/contributions.md.
+status:
+  scope: The parameter-free case of Theorem 2.2, in the relational languages of the original question. The
+    separate specification placeholders are outside the proof closure.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  main_results:
+    - declaration: PowersOfTwoClaim.conservative
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Quot.sound
+        - Classical.choice
+fidelity:
+  divergences: The formal statement asks if an additional relation exists. Its negation is the positive
+    conservative embedding result. The arbitrary-parameter extension and the general monoid classification are
+    proved on paper.
+review:
+  status: agent-reviewed
+  notes: The proof sources, compiled theorem types, axiom lists and manuscript correspondence were reviewed
+    with Codex. No independent peer review or priority determination is asserted.
+alignment:
+  challenge: lean/Challenge.lean
+  solution: lean/Solution.lean
+  comparator: lean/comparator.json
+  statements:
+    - source: Theorem 2.2, no additional parameter-free relation on the nonnegative powers of two
+      lean: PowersOfTwoClaim.conservative
+      module: lean/Solution.lean
+      status: proved
+acknowledgements: Noah Schweber posed the problem. The statement used here was contributed by deepqntm.
+  AIagentPRO78 proposed an earlier formulation. James E. Hanson and pastebee pointed out related real-field
+  work in the original discussion.
+repository:
+  role: substantive-development
