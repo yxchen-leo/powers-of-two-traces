@@ -1,5 +1,9 @@
 # Version history
 
+## Repository release v1.0.1 · 18 December 2026
+
+Distinguish the answer to the title of MathOverflow 484017 from the answer to its existence question. Make the set of nonnegative powers visible in GitHub math. The manuscript and proof sources are unchanged from v1.0.0.
+
 ## 1.0.0 · 18 December 2026
 
 First standalone edition of *Parameter-free traces on finitely generated multiplicative monoids*.

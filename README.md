@@ -1,15 +1,15 @@
 # Parameter-free traces on finitely generated multiplicative monoids
 
-**Chen Yanxi** · Research paper and companion software · Version 1.0.0 · 18 December 2026
+**Chen Yanxi** · Research paper and companion software · Repository v1.0.1 · 10 pages · 18 December 2026
 
-[Read the paper](output/pdf/PowersOfTwo.pdf) · [TeX source](paper/main.tex) · [Lean statements](lean/Solution.lean) · [Release](https://github.com/yxchen-leo/powers-of-two-traces/releases/tag/v1.0.0) · [BibTeX](citation.bib)
+[Read the paper](output/pdf/PowersOfTwo.pdf) · [TeX source](paper/main.tex) · [Lean statements](lean/Challenge.lean) · [Proofs](lean/Solution.lean) · [Releases](https://github.com/yxchen-leo/powers-of-two-traces/releases) · [BibTeX](citation.bib)
 
 Let $D$ be a finitely generated multiplicative submonoid of $\mathbb C^\times$. Give $D$ just equality and the ternary graphs of addition and multiplication restricted to $D$. When can every parameter-free relation on $D^n$ induced by the complex field with a predicate for $D$ be defined in that smaller language without parameters?
 
 * For finite units, exactly when each automorphism of the restricted structure extends to the field $\mathbb Q(D)$.
 * In general, Theorem 1.2 combines an algebraic independence condition with a finite set of compatible symmetries. Example 7.4 shows why actual automorphisms alone can miss an obstruction.
 
-For $D=\{2^m:m\ge0\}$ the answer to [Noah Schweber's question](https://mathoverflow.net/questions/484017) is **yes**. A direct proof uses binary carries. Theorem 2.2 even allows finitely many complex parameters on the ambient side.
+For $D=\lbrace 2^m : m\in\mathbb Z, m\ge0\rbrace$, **the powers of two are conservatively embedded**. Equivalently, the answer to the existence question in [Noah Schweber's post](https://mathoverflow.net/questions/484017) is **no**. The expanded complex field induces no additional parameter-free relation on $D$. A direct proof uses binary carries. Theorem 2.2 allows finitely many complex parameters on the ambient side while the internal definition still uses none.
 
 ## What has been checked
 

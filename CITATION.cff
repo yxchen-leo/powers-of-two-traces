@@ -8,7 +8,7 @@ type: software
 authors:
   - family-names: Chen
     given-names: Yanxi
-version: 1.0.0
+version: 1.0.1
 date-released: '2026-12-18'
 abstract: We characterize parameter-free traces on finitely generated multiplicative submonoids of the complex
   numbers in the restricted addition and multiplication graphs. Infinite units require an independence
@@ -29,4 +29,4 @@ preferred-citation:
       given-names: Yanxi
   year: 2026
   notes: Manuscript, 18 December 2026, version 1.0.0. All rights reserved.
-  url: https://github.com/yxchen-leo/powers-of-two-traces/blob/v1.0.0/output/pdf/PowersOfTwo.pdf
+  url: https://github.com/yxchen-leo/powers-of-two-traces/blob/v1.0.1/output/pdf/PowersOfTwo.pdf

@@ -1,9 +1,9 @@
 {
   "title": "Parameter-free traces on finitely generated multiplicative monoids",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "date": "2026-12-18",
   "repository": "https://github.com/yxchen-leo/powers-of-two-traces",
-  "tag": "v1.0.0",
+  "tag": "v1.0.1",
   "paper": "output/pdf/PowersOfTwo.pdf",
   "pages": 10,
   "pdf_sha256": "b3f45d432d45657b943981bd9e25ee28d3b72ff86df44d6f0c39f19025462bc9",
@@ -44,5 +44,6 @@
   ],
   "integrity": "verification/SHA256SUMS",
   "ci": "Python quick checks only",
-  "review": "Agent-reviewed. No independent peer review claimed."
+  "review": "Agent-reviewed. No independent peer review claimed.",
+  "manuscript_version": "1.0.0"
 }
