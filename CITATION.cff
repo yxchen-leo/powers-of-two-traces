@@ -6,27 +6,27 @@ title: Parameter-free traces on finitely generated multiplicative monoids (Lean 
   materials)
 type: software
 authors:
-  - family-names: Chen
-    given-names: Yanxi
-version: 1.0.1
-date-released: '2026-12-18'
-abstract: We characterize parameter-free traces on finitely generated multiplicative submonoids of the complex
-  numbers in the restricted addition and multiplication graphs. Infinite units require an independence
-  condition as well as a symmetry test.
+- family-names: Chen
+  given-names: Yanxi
+version: 1.1.0
+date-released: '2026-12-20'
+abstract: The paper characterizes parameter-free traces on finitely generated multiplicative monoids in
+  the complex field. The Lean development proves that even complex parameters add no new traces on the
+  nonnegative powers of two.
 keywords:
-  - induced structures
-  - parameter-free definability
-  - multiplicative monoids
-  - unit equations
-  - Lean 4
+- induced structures
+- parameter-free definability
+- multiplicative monoids
+- unit equations
+- Lean 4
 license: Apache-2.0
 repository-code: https://github.com/yxchen-leo/powers-of-two-traces
 preferred-citation:
   type: unpublished
   title: Parameter-free traces on finitely generated multiplicative monoids
   authors:
-    - family-names: Chen
-      given-names: Yanxi
+  - family-names: Chen
+    given-names: Yanxi
   year: 2026
-  notes: Manuscript, 18 December 2026, version 1.0.0. All rights reserved.
-  url: https://github.com/yxchen-leo/powers-of-two-traces/blob/v1.0.1/output/pdf/PowersOfTwo.pdf
+  notes: Manuscript revised 20 December 2026, version 1.1.0. All rights reserved.
+  url: https://github.com/yxchen-leo/powers-of-two-traces/blob/v1.1.0/output/pdf/PowersOfTwo.pdf

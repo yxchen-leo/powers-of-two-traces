@@ -1,5 +1,22 @@
-Tectonic 0.17.0+20260731
-PASS tectonic PowersOfTwo.pdf (112120 bytes)
+PASS tectonic PowersOfTwo.pdf (130408 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
-Inspected rendered pages: 10
-PDF SHA-256: b3f45d432d45657b943981bd9e25ee28d3b72ff86df44d6f0c39f19025462bc9
+PASS tectonic PowersOfTwo.pdf (130408 bytes)
+No missing characters, overfull boxes or unresolved references in final log.
+PASS rebuilt the manuscript from a fresh ZIP extraction
+ZIP PowersOfTwo-arXiv.zip 32 files SHA256 d456a76c11e577463e86ee96c1943c5a6564ef7d267bff81800e0e6a9cff6f10
+
+Layout check using Poppler
+US Letter, 12 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
+01  28.75  28.40  48.15  25.40
+02  28.58  28.40  27.52  34.57
+03  28.58  28.40  27.52  32.28
+04  28.58  28.40  27.52  32.98
+05  28.58  28.40  27.52  46.04
+06  28.58  28.40  27.52  43.22
+07  28.58  28.40  27.52  37.75
+08  28.58  28.40  27.52  32.98
+09  28.58  28.40  27.52  33.34
+10  28.58  28.40  27.52  35.28
+11  28.58  28.40  27.52  34.92
+12  29.10  28.93  27.52  185.91
+All page margins passed, including the running heads and page numbers.

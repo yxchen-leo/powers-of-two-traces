@@ -2,7 +2,14 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "PowersOfTwoClaim.conservative"
+    "PowersOfTwoClaim.conservative",
+    "PowersOfTwoClaim.withParameters",
+    "PowersOfTwoClaim.countablePredicate",
+    "PowersOfTwoClaim.quotientMonoid",
+    "PowersOfTwoClaim.quotientAction",
+    "PowersOfTwoClaim.obstruction",
+    "PowersOfTwoClaim.finiteLifts",
+    "PowersOfTwoClaim.unitEquation"
   ],
   "definition_names": [],
   "permitted_axioms": [

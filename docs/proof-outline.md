@@ -4,11 +4,11 @@
 
 ## 1. First solve the dyadic problem
 
-Countability permits reduction of ambient formulas to bounded quantifiers over $D$ and field tests. For the nonnegative powers of two, express products using the multiplication graph. Replace equal summands by their double, which stays in $D$. Each carry shortens the list, so a finite disjunction implements all possible reductions. Uniqueness of binary expansion decides when two terminal lists agree. An argument with a rational basis for the finitely many coefficients treats field parameters in the manuscript.
+Countability permits reduction of ambient formulas to bounded quantifiers over $D$ and field tests. For the nonnegative powers of two, express products using the multiplication graph. Replace equal summands by their double, which stays in $D$. Each carry shortens the list, so a finite disjunction implements all possible reductions. Uniqueness of binary expansion decides when two terminal lists agree. For complex parameters, expand the coefficients in a basis over the rationals. All monomial values are rational, so test each coordinate separately after clearing denominators. Both steps are formalized.
 
 ## 2. Reduce polynomial tests on a general monoid to ratios
 
-Interpret the fraction group $G=D/D$. The unit equation theorem gives only finitely many normalized nondegenerate solutions of a fixed equation. Split a vanishing sum into minimal vanishing subsums. One is left with finitely many possible ratios in each part.
+Interpret the fraction group $G=D/D$. The unit equation theorem gives only finitely many normalized nondegenerate solutions of a fixed equation. For each minimal vanishing subsum, divide by a distinguished term. Compare the resulting ratios against full solution tuples of (3.1).
 
 ## 3. Identify the elements contained in finite definable sets
 
@@ -16,8 +16,8 @@ Let $U$ be the units and $S$ the solutions of $x+y=1$ in $G^2$. For finite units
 
 ## 4. Detect the missing condition for infinite units
 
-Finite-index maps on $G$ with increasingly strong congruences give an elementary embedding into an ultrapower. They move elements outside $H$ through infinitely many images. A polynomial dependence among lifts of a basis of $G/H$ then contradicts internal definability. Conversely, algebraic independence and extendibility of the compatible actions on $H$ make the finite sets of ratios internally definable. Sections 6 and 7 give the conclusion and examples.
+An embedding of $G$ for each positive integer n induces an elementary self-embedding of the ultrapower under the hypotheses of Lemma 5.1. The index at n must be coprime to n!. One such family moves a chosen element outside $H$ through infinitely many images. Another realizes a compatible action on $H$. A polynomial dependence among lifts of a basis of $G/H$ then contradicts internal definability. Conversely, independence implies that all ratios in (3.1) for rational coefficients belong to $H$. By extendibility each compatible action permutes the complete list, so Lemma 4.1 removes the constants. Sections 6 and 7 give the conclusion and examples.
 
-## Numerical and finite checks
+## Finite checks
 
-The tests exercise 24,310 binary carries on lists, 100 integer lifts, 8,100 sample quotient and monoid checks and all 4,096 truth tables of a finite splitting test. They illustrate the constructions. The ultrapower argument is a paper proof. See [the code](../computations/check.py) and [the recorded output](../verification/computations.log).
+The [three experiments](../computations/README.md) illustrate binary carries, the exponent maps and finite splitting. Their inputs and exact counts are listed separately.

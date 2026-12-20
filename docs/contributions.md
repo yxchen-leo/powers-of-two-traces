@@ -14,8 +14,10 @@ See [the paper's bibliography](../paper/references.tex) for publication details.
 
 ## Authorship and tools
 
-Chen Yanxi is the named author and repository maintainer. OpenAI Codex contributed substantially to finite splitting, model-theoretic arguments and examples, Lean development, computation, checking and writing. The earlier project record identifies gpt-6.3-astra. The standalone edition used OpenAI Codex (GPT-6).
+Chen Yanxi is the named author and repository maintainer. OpenAI Codex contributed substantially to finite splitting, model-theoretic arguments and examples, Lean development, computation, checking and writing. The earlier project record identifies gpt-6.3-astra. The initial standalone edition used OpenAI Codex (GPT-6). OpenAI Codex (`gpt-6.3-astra`) assisted with the new proofs, revised text and checks on 20 December.
 
 The source comparison, proof examination and reproduction checks for this release were assisted by Codex. The mathematical claims beyond the [formal coverage](theorem-map.md) depend on the written proofs and remain subject to scholarly scrutiny.
 
-The build script adapts the author's [earlier implementation](https://github.com/yxchen-leo/planar-cosine-sums/tree/v1.1.0). Mathlib and Lean are external dependencies. The [software notice](../NOTICE) and [paper rights statement](../paper/RIGHTS.md) describe the terms of reuse.
+The [earlier submission](https://github.com/lefttosolve2/open-math-agents/pull/303536) by yxchen-leo merged into Left to Solve on 18 December. The standalone repository adapts the graph definitions and proof source. It now generalizes the boundedness argument to any countable predicate, proves the complex-parameter result in a separate module and checks the arithmetic of the examples. The [provenance record](../verification/provenance.json) separates the historical file comparison from these changes.
+
+The first build script adapted the author's [earlier implementation](https://github.com/yxchen-leo/planar-cosine-sums/tree/v1.1.0). The current build and verification tools adapt [the author’s trace inequality project](https://github.com/yxchen-leo/trace-tilting-inequality/tree/eca506d47983922b3737fdad703def2083ba4dbf/scripts). Mathlib and Lean are external dependencies. The [software notice](../NOTICE) and [paper rights statement](../paper/RIGHTS.md) describe the terms of reuse.

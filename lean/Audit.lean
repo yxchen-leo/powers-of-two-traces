@@ -1,5 +1,46 @@
-import Solution
+module
 
+public import Solution
+
+@[expose] public section
 #print axioms PowersOfTwoClaim.conservative
-#print axioms DyadicTrace.internalize
+#print axioms PowersOfTwoClaim.withParameters
+#print axioms PowersOfTwoClaim.countablePredicate
+#print axioms PowersOfTwoClaim.quotientMonoid
+#print axioms PowersOfTwoClaim.quotientAction
+#print axioms PowersOfTwoClaim.obstruction
+#print axioms PowersOfTwoClaim.finiteLifts
+#print axioms PowersOfTwoClaim.unitEquation
 #print axioms OMA.disproof
+#print axioms DyadicTrace.internalize
+#print axioms DyadicTrace.with_parameters
+#print axioms DyadicTrace.bounded
+#print axioms DyadicTrace.ambient
+#print axioms DyadicTrace.projectRoots
+#print axioms DyadicTrace.View.cell
+#print axioms DyadicTrace.View.survey
+#print axioms DyadicTrace.View.project
+#print axioms DyadicTrace.traceBounded
+#print axioms DyadicTrace.normalize
+#print axioms DyadicTrace.totalEq
+#print axioms DyadicTrace.Diff.isZero
+#print axioms DyadicTrace.Combination.isZero
+#print axioms DyadicTrace.Combination.finiteSupport
+#print axioms DyadicTrace.Combination.cleared
+#print axioms DyadicTrace.Combination.component
+#print axioms DyadicTrace.Expr.parameters
+#print axioms DyadicTrace.BD.parameters
+#print axioms ExponentPlane.project_iff
+#print axioms ExponentPlane.liftScalar
+#print axioms ExponentPlane.noLift
+#print axioms ExponentPlane.left_inverse
+#print axioms ExponentPlane.right_inverse
+#print axioms ExponentPlane.beta_positive
+#print axioms ExponentPlane.quotientSymmetry
+#print axioms ExponentPlane.scale_projects
+#print axioms ExponentPlane.scale_injective
+#print axioms ExponentPlane.nonzero
+#print axioms ExponentPlane.scale_image
+#print axioms ExponentPlane.scale_index
+#print axioms ExponentPlane.approximants
+#print axioms ExponentPlane.twoPowers

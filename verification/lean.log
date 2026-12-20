@@ -1,14 +1,66 @@
-Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
-PINNED 9 Git revisions including Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-COMPILE PowersSpec
-COMPILE DyadicTrace
-COMPILE PowersOfTwo
-COMPILE Challenge
-COMPILE Solution
-COMPILE Audit
-AXIOMS PowersOfTwoClaim.conservative Classical.choice Quot.sound propext
-AXIOMS DyadicTrace.internalize Classical.choice Quot.sound propext
-AXIOMS OMA.disproof Classical.choice Quot.sound propext
-MATCH PowersOfTwoClaim.conservative
-REPLAY leanchecker -v --fresh Audit
-PASS fresh replay including the solution and its dependency closure
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+PIN mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+PIN plausible dfa4f38190d07c37e315953e08b90fe2d95b3c24
+PIN LeanSearchClient d6b4c7be5be75ec4917c873ac50c756dc1436372
+PIN importGraph a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93
+PIN proofwidgets df72b022e558978a1c50264cfc4d7fec86fa8e04
+PIN aesop 4a174c490d8707121c4a9290800489f105d85e07
+PIN Qq dce0ad79c486cb1fb504af04f953c3466b0c6db8
+PIN batteries 66e469188fe07963e5cf666c7d4433f45b8131c5
+PIN Cli c24fe6078c630e89b489bffe59b3e20ac30d12c8
+BUILD Challenge
+Challenge contains intentional placeholders outside the proof graph.
+BUILD PowersSpec
+BUILD DyadicTrace
+BUILD ExponentExamples
+BUILD ComplexParameters
+BUILD PowersOfTwo
+BUILD Solution
+BUILD Audit
+AXIOMS PowersOfTwoClaim.conservative [Classical.choice, Quot.sound, propext]
+AXIOMS PowersOfTwoClaim.withParameters [Classical.choice, Quot.sound, propext]
+AXIOMS PowersOfTwoClaim.countablePredicate [Classical.choice, Quot.sound, propext]
+AXIOMS PowersOfTwoClaim.quotientMonoid [Classical.choice, Quot.sound, propext]
+AXIOMS PowersOfTwoClaim.quotientAction [Quot.sound, propext]
+AXIOMS PowersOfTwoClaim.obstruction [Classical.choice, Quot.sound, propext]
+AXIOMS PowersOfTwoClaim.finiteLifts [Classical.choice, Quot.sound, propext]
+AXIOMS PowersOfTwoClaim.unitEquation [Classical.choice, Quot.sound, propext]
+AXIOMS OMA.disproof [Classical.choice, Quot.sound, propext]
+AXIOMS DyadicTrace.internalize [Classical.choice, Quot.sound, propext]
+AXIOMS DyadicTrace.with_parameters [Classical.choice, Quot.sound, propext]
+AXIOMS DyadicTrace.bounded [Classical.choice, Quot.sound, propext]
+AXIOMS DyadicTrace.ambient [Classical.choice, Quot.sound, propext]
+AXIOMS DyadicTrace.projectRoots [Classical.choice, Quot.sound, propext]
+AXIOMS DyadicTrace.View.cell [Classical.choice, Quot.sound, propext]
+AXIOMS DyadicTrace.View.survey [Classical.choice, Quot.sound, propext]
+AXIOMS DyadicTrace.View.project [Classical.choice, Quot.sound, propext]
+AXIOMS DyadicTrace.traceBounded [Classical.choice, Quot.sound, propext]
+AXIOMS DyadicTrace.normalize [Classical.choice, Quot.sound, propext]
+AXIOMS DyadicTrace.totalEq [Classical.choice, Quot.sound, propext]
+AXIOMS DyadicTrace.Diff.isZero [Classical.choice, Quot.sound, propext]
+AXIOMS DyadicTrace.Combination.isZero [Classical.choice, Quot.sound, propext]
+AXIOMS DyadicTrace.Combination.finiteSupport [Classical.choice, Quot.sound, propext]
+AXIOMS DyadicTrace.Combination.cleared [Classical.choice, Quot.sound, propext]
+AXIOMS DyadicTrace.Combination.component [Classical.choice, Quot.sound, propext]
+AXIOMS DyadicTrace.Expr.parameters [Classical.choice, Quot.sound, propext]
+AXIOMS DyadicTrace.BD.parameters [Classical.choice, Quot.sound, propext]
+AXIOMS ExponentPlane.project_iff [Classical.choice, Quot.sound, propext]
+AXIOMS ExponentPlane.liftScalar [Classical.choice, Quot.sound, propext]
+AXIOMS ExponentPlane.noLift [Classical.choice, Quot.sound, propext]
+AXIOMS ExponentPlane.left_inverse [Quot.sound, propext]
+AXIOMS ExponentPlane.right_inverse [Quot.sound, propext]
+AXIOMS ExponentPlane.beta_positive [Quot.sound, propext]
+AXIOMS ExponentPlane.quotientSymmetry [Quot.sound, propext]
+AXIOMS ExponentPlane.scale_projects [Quot.sound, propext]
+AXIOMS ExponentPlane.scale_injective [Quot.sound, propext]
+AXIOMS ExponentPlane.nonzero [Quot.sound, propext]
+AXIOMS ExponentPlane.scale_image []
+AXIOMS ExponentPlane.scale_index [Classical.choice, Quot.sound, propext]
+AXIOMS ExponentPlane.approximants [Classical.choice, Quot.sound, propext]
+AXIOMS ExponentPlane.twoPowers [Classical.choice, Quot.sound, propext]
+EXPORT Challenge with dependencies
+EXPORT Solution with dependencies
+Lake.Check matched 8 statements and checked 41 theorem dependencies.
+REPLAY exported solution in an empty kernel environment
+Lean default kernel accepts the solution
+PASS 8 fresh builds, 41 axiom reports, 8 statement comparisons and kernel replay.

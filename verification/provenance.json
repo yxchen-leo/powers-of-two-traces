@@ -5,8 +5,10 @@
     "git_blob": "c06d9a05e619fd3a0f69ebbec23169894416d737",
     "pull_request": "https://github.com/lefttosolve2/open-math-agents/pull/187424",
     "corresponding_file": "lean/PowersSpec.lean",
-    "comparison": "The source agrees after the opening documentation block, with theorem main changed to def Target : Prop := and the placeholder proof removed. The introductory documentation is adapted.",
-    "normalized_body_sha256_LF": "237ff8fe8f8280de98481c59e55296c6bdef0accb7126152cfbe29f13fcaf7ba"
+    "normalized_body_sha256_LF": "237ff8fe8f8280de98481c59e55296c6bdef0accb7126152cfbe29f13fcaf7ba",
+    "comparison_at_v1_0_1": "The source agrees after the opening documentation block, with theorem main changed to def Target : Prop := and the placeholder proof removed. The introductory documentation is adapted.",
+    "v1_0_1_commit": "4ca5b7791e65a081c0398dba707bc6c1270ad55e",
+    "comparison": "The graph language, interpretation on powers and Target are retained. The interpretation on the field specializes ambientModel to powersOfTwo. The file also defines bounded semantics for general predicates."
   },
   "proof": {
     "url": "https://github.com/lefttosolve2/open-math-agents/blob/a432b9431d54cbdfc8fdb692590c8ec09f206f13/proofs/mo-484017.lean",
@@ -14,7 +16,9 @@
     "git_blob": "d97f65b396cdf3dddbd92057bbbae9091b8e036e",
     "pull_request": "https://github.com/lefttosolve2/open-math-agents/pull/303536",
     "corresponding_file": "lean/DyadicTrace.lean",
-    "comparison": "The text agrees up to the local statement import, the adaptation comment, and replacing the type_of% reference by Target.",
-    "normalized_source_sha256_LF": "64a757f67103e3fd19707135f67b8226b70d46e7ab0027bbde44b7838648ce2e"
+    "normalized_source_sha256_LF": "64a757f67103e3fd19707135f67b8226b70d46e7ab0027bbde44b7838648ce2e",
+    "comparison_at_v1_0_1": "The text agrees up to the local statement import, the adaptation comment, and replacing the type_of% reference by Target.",
+    "v1_0_1_commit": "4ca5b7791e65a081c0398dba707bc6c1270ad55e",
+    "comparison": "The port abstracts the countable predicate in the boundedness argument and keeps the original parameter-free disproof. ComplexParameters.lean extends the argument to arbitrary finite tuples of complex parameters. The normalization hashes describe the upstream sources and the v1.0.1 comparison only."
   }
 }

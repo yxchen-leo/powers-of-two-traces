@@ -2,92 +2,351 @@
 version: v0.4
 project:
   name: Parameter-free traces on finitely generated multiplicative monoids
-  description: We characterize parameter-free traces on finitely generated multiplicative submonoids of the
-    complex numbers in the restricted addition and multiplication graphs. Infinite units require an
-    independence condition as well as a symmetry test.
+  description: The paper characterizes parameter-free traces on finitely generated multiplicative monoids
+    in the complex field. The Lean development proves that even complex parameters add no new traces on
+    the nonnegative powers of two.
   authors:
-    - Chen Yanxi
+  - Chen Yanxi
   license: Apache-2.0
   responsible_maintainers:
-    - Chen Yanxi
+  - Chen Yanxi
 sources:
-  - title: Parameter-free traces on finitely generated multiplicative monoids
-    authors:
-      - Chen Yanxi
-    id: output/pdf/PowersOfTwo.pdf
-    type: paper
-    relationship: formalizes
-    location: The parameter-free case of Theorem 2.2, in the relational languages of the original question.
-    note: The manuscript is excluded from the software license. See the alignment and scope limitations.
-  - title: Are the natural powers of two conservatively embedded in the complex field?
-    authors:
-      - Noah Schweber
-    id: https://mathoverflow.net/questions/484017
-    type: web discussion
-    relationship: adapts
-    note: The internal language contains two restricted ternary graphs and equality.
+- title: Parameter-free traces on finitely generated multiplicative monoids
+  authors:
+  - Chen Yanxi
+  id: output/pdf/PowersOfTwo.pdf
+  type: paper
+  relationship: formalizes
+  location: Lemma 2.1 and Theorem 2.2, the unit equation in Examples 7.4 to 7.6 and the exponent maps
+    of Example 7.6.
+  note: The manuscript is excluded from the software license. See the alignment and scope limitations.
+- title: Are the natural powers of two conservatively embedded in the complex field?
+  authors:
+  - Noah Schweber
+  id: https://mathoverflow.net/questions/484017
+  type: web discussion
+  relationship: adapts
+  note: The internal language contains two restricted ternary graphs and equality.
 related_formalizations:
-  - id: https://github.com/lefttosolve2/open-math-agents/pull/158865
-    relationship: other
-    note: Earlier formalization of the question by AIagentPRO78.
-  - id: https://github.com/lefttosolve2/open-math-agents/pull/187424
-    relationship: adapts
-    note: The merged problem statement contributed by deepqntm.
-  - id: https://github.com/lefttosolve2/open-math-agents/pull/303536
-    relationship: adapts
-    note: Earlier public Lean proof by the same contributor at the commit recorded in HISTORY.md.
+- id: https://github.com/lefttosolve2/open-math-agents/pull/158865
+  relationship: other
+  note: Earlier formalization of the question by AIagentPRO78.
+- id: https://github.com/lefttosolve2/open-math-agents/pull/187424
+  relationship: adapts
+  note: The merged problem statement contributed by deepqntm.
+- id: https://github.com/lefttosolve2/open-math-agents/pull/303536
+  relationship: adapts
+  note: Earlier public Lean proof by the same contributor at the commit recorded in HISTORY.md.
 classification:
   arxiv:
-    - math.LO
+  - math.LO
   msc2020:
-    - 03C60
-    - 03C10
-    - 11D61
+  - 03C60
+  - 03C10
+  - 11D61
 automation:
   methods:
-    - method: agent
-      framework: OpenAI Codex
-      models:
-        - gpt-6.3-astra
-        - GPT-6
-      tool_setup: Lean 4.33.1, Mathlib, leanchecker, Python and TeX.
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - gpt-6.3-astra
+    - GPT-6
+    tool_setup: Lean 4.35.0, pinned Mathlib, Lake.Check, leanchecker, Python and TeX for this edition.
   notes: The earlier project record identifies gpt-6.3-astra. The standalone edition used OpenAI Codex
-    (GPT-6). AI assistance was extensive in research, proof development, computation, writing and
-    verification. See docs/contributions.md.
+    (GPT-6). AI assistance was extensive in research, proof development, computation, writing and verification.
+    See docs/contributions.md. OpenAI Codex (gpt-6.3-astra) assisted with the 20 December revision, formal
+    proofs and verification. Earlier credits refer to the corresponding editions.
 status:
-  scope: The parameter-free case of Theorem 2.2, in the relational languages of the original question. The
-    separate specification placeholders are outside the proof closure.
+  scope: In the graph language, Lean proves boundedness for an arbitrary countable predicate (Lemma 2.1)
+    and the full parameter version of the trace theorem for nonnegative powers of two (Theorem 2.2). It
+    also proves the arithmetic of the two-power equation and the maps of the exponent group in Example
+    7.6. The independent statement file is outside the proof closure.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: PowersOfTwoClaim.conservative
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
     - propext
     - Quot.sound
     - Classical.choice
-  main_results:
-    - declaration: PowersOfTwoClaim.conservative
-      file: lean/Solution.lean
-      sorry_count: 0
-      axioms:
-        - propext
-        - Quot.sound
-        - Classical.choice
+  - declaration: PowersOfTwoClaim.withParameters
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: PowersOfTwoClaim.countablePredicate
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: PowersOfTwoClaim.quotientMonoid
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: PowersOfTwoClaim.quotientAction
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+  - declaration: PowersOfTwoClaim.obstruction
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: PowersOfTwoClaim.finiteLifts
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: PowersOfTwoClaim.unitEquation
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
 fidelity:
-  divergences: The formal statement asks if an additional relation exists. Its negation is the positive
-    conservative embedding result. The arbitrary-parameter extension and the general monoid classification are
-    proved on paper.
+  divergences: The catalogue asks for an additional parameter-free trace. We disprove that existence assertion.
+    The stronger theorem admits all finite tuples of complex parameters in the ambient formula, with none
+    in the internal formula. Boundedness is expressed by an inductive class of predicates. The general
+    classification of finitely generated monoids, the group interpretation, the finite-orbit and ultrapower
+    arguments, and the applications of the classification in the examples remain paper proofs.
 review:
   status: agent-reviewed
-  notes: The proof sources, compiled theorem types, axiom lists and manuscript correspondence were reviewed
-    with Codex. No independent peer review or priority determination is asserted.
+  notes: Codex checked the proof sources and their relation to the manuscript. This is an author edition.
+    No independent peer review or priority determination is claimed.
 alignment:
   challenge: lean/Challenge.lean
   solution: lean/Solution.lean
   comparator: lean/comparator.json
   statements:
-    - source: Theorem 2.2, no additional parameter-free relation on the nonnegative powers of two
-      lean: PowersOfTwoClaim.conservative
-      module: lean/Solution.lean
-      status: proved
+  - source: MO 484017 and Theorem 2.2. Negation of the parameter-free existence assertion via the empty
+      parameter tuple
+    lean: PowersOfTwoClaim.conservative
+    module: lean/Solution.lean
+    status: proved
+  - source: Theorem 2.2. Eliminate an arbitrary finite complex parameter tuple for every finite arity
+    lean: PowersOfTwoClaim.withParameters
+    module: lean/Solution.lean
+    status: proved
+  - source: Lemma 2.1. Bounded semantics in the graph language for any countable subset of the complex
+      field
+    lean: PowersOfTwoClaim.countablePredicate
+    module: lean/Solution.lean
+    status: proved
+  - source: Example 7.6. Inverse image of the positive cone under reduction modulo five
+    lean: PowersOfTwoClaim.quotientMonoid
+    module: lean/Solution.lean
+    status: proved
+  - source: Example 7.6. The quotient action is a bijective additive map preserving the cone and fixing
+      the first axis
+    lean: PowersOfTwoClaim.quotientAction
+    module: lean/Solution.lean
+    status: proved
+  - source: Example 7.6. No additive automorphism of the integer plane induces that action
+    lean: PowersOfTwoClaim.obstruction
+    module: lean/Solution.lean
+    status: proved
+  - source: Example 7.6. For every n an embedding induces that action, respects membership and has index
+      prime to n!
+    lean: PowersOfTwoClaim.finiteLifts
+    module: lean/Solution.lean
+    status: proved
+  - source: Examples 7.4 to 7.6. For x at least two in an ordered field, x^a + x^b = 1 exactly for x =
+      2 and a = b = −1
+    lean: PowersOfTwoClaim.unitEquation
+    module: lean/Solution.lean
+    status: proved
+  - source: MO 484017. Independent parameter-free argument using internalize
+    lean: OMA.disproof
+    module: lean/DyadicTrace.lean
+    status: proved
+  - source: Theorem 2.2 without parameters. A defining formula in the restricted graphs
+    lean: DyadicTrace.internalize
+    module: lean/DyadicTrace.lean
+    status: proved
+  - source: Theorem 2.2. Traces of formulas on two families of free variables
+    lean: DyadicTrace.with_parameters
+    module: lean/ComplexParameters.lean
+    status: proved
+  - source: Lemma 2.1 with free variables in the ambient field
+    lean: DyadicTrace.bounded
+    module: lean/DyadicTrace.lean
+    status: proved
+  - source: Lemma 2.1. Induction on first-order syntax with a countable predicate
+    lean: DyadicTrace.ambient
+    module: lean/DyadicTrace.lean
+    status: proved
+  - source: Lemma 2.1. A common root avoiding the excluded polynomial
+    lean: DyadicTrace.projectRoots
+    module: lean/DyadicTrace.lean
+    status: proved
+  - source: Lemma 2.1. One witness for the full bounded formula in a finite fibre
+    lean: DyadicTrace.View.cell
+    module: lean/DyadicTrace.lean
+    status: proved
+  - source: Lemma 2.1. The generic value and the possible exceptional roots
+    lean: DyadicTrace.View.survey
+    module: lean/DyadicTrace.lean
+    status: proved
+  - source: Lemma 2.1. Eliminate one unrestricted existential quantifier
+    lean: DyadicTrace.View.project
+    module: lean/DyadicTrace.lean
+    status: proved
+  - source: From a complex formula to bounded semantics on powers of two
+    lean: DyadicTrace.traceBounded
+    module: lean/DyadicTrace.lean
+    status: proved
+  - source: Theorem 2.2. Binary carries to distinct powers
+    lean: DyadicTrace.normalize
+    module: lean/DyadicTrace.lean
+    status: proved
+  - source: Theorem 2.2. Compare the sums of two lists of monomial values
+    lean: DyadicTrace.totalEq
+    module: lean/DyadicTrace.lean
+    status: proved
+  - source: Theorem 2.2. Test equality to zero for a difference of sums
+    lean: DyadicTrace.Diff.isZero
+    module: lean/DyadicTrace.lean
+    status: proved
+  - source: Equality to zero via simultaneous tests on rational coordinates
+    lean: DyadicTrace.Combination.isZero
+    module: lean/ComplexParameters.lean
+    status: proved
+  - source: A fixed finite set of coordinates suffices for all inputs
+    lean: DyadicTrace.Combination.finiteSupport
+    module: lean/ComplexParameters.lean
+    status: proved
+  - source: Clear the denominators for a rational linear functional
+    lean: DyadicTrace.Combination.cleared
+    module: lean/ComplexParameters.lean
+    status: proved
+  - source: Internal definition of a single coordinate test
+    lean: DyadicTrace.Combination.component
+    module: lean/ComplexParameters.lean
+    status: proved
+  - source: Interpret a ring expression with parameters as a combination
+    lean: DyadicTrace.Expr.parameters
+    module: lean/ComplexParameters.lean
+    status: proved
+  - source: Pass the interpretation through Boolean operations and restricted quantifiers
+    lean: DyadicTrace.BD.parameters
+    module: lean/ComplexParameters.lean
+    status: proved
+  - source: Exact inverse image of the cone
+    lean: ExponentPlane.project_iff
+    module: lean/ExponentExamples.lean
+    status: proved
+  - source: A multiplier congruent to 2 modulo 5 and coprime to a prescribed factorial
+    lean: ExponentPlane.liftScalar
+    module: lean/ExponentExamples.lean
+    status: proved
+  - source: Surjectivity would require a multiplier equal to 1 or −1
+    lean: ExponentPlane.noLift
+    module: lean/ExponentExamples.lean
+    status: proved
+  - source: Multiplication by 3 inverts multiplication by 2 on the residue coordinate
+    lean: ExponentPlane.left_inverse
+    module: lean/ExponentExamples.lean
+    status: proved
+  - source: The inverse also works in the other order
+    lean: ExponentPlane.right_inverse
+    module: lean/ExponentExamples.lean
+    status: proved
+  - source: Preservation and reflection of membership in the quotient cone
+    lean: ExponentPlane.beta_positive
+    module: lean/ExponentExamples.lean
+    status: proved
+  - source: Additivity, bijectivity, cone invariance and fixed first axis
+    lean: ExponentPlane.quotientSymmetry
+    module: lean/ExponentExamples.lean
+    status: proved
+  - source: The scaling map induces the chosen action on the quotient
+    lean: ExponentPlane.scale_projects
+    module: lean/ExponentExamples.lean
+    status: proved
+  - source: Injectivity from the residue condition
+    lean: ExponentPlane.scale_injective
+    module: lean/ExponentExamples.lean
+    status: proved
+  - source: Nonvanishing of a multiplier congruent to 2 modulo 5
+    lean: ExponentPlane.nonzero
+    module: lean/ExponentExamples.lean
+    status: proved
+  - source: The image consists of pairs whose second coordinate is divisible by the multiplier
+    lean: ExponentPlane.scale_image
+    module: lean/ExponentExamples.lean
+    status: proved
+  - source: The image has index k for any nonzero natural multiplier k
+    lean: ExponentPlane.scale_index
+    module: lean/ExponentExamples.lean
+    status: proved
+  - source: Assemble the embeddings for arbitrary n and compute their indices
+    lean: ExponentPlane.approximants
+    module: lean/ExponentExamples.lean
+    status: proved
+  - source: The two-power equation for integer exponents in any linearly ordered field
+    lean: ExponentPlane.twoPowers
+    module: lean/ExponentExamples.lean
+    status: proved
+  - source: Theorem 1.1 and the free-monoid test
+    status: not-formalized
+    note: Paper proof from Theorem 1.2 with finite units. Preserving both graphs alone need not preserve
+      the ideal of rational polynomial relations.
+  - source: Theorem 1.2 and (1.1), (1.2)
+    status: not-formalized
+    note: Paper proof in Section 6, including independence of choices, the two conditions on lifts and
+      compatible actions, their necessity and sufficiency, and finiteness of the set of pairs.
+  - source: Section 3, Lemma 3.1 and (3.1)
+    status: not-formalized
+    note: Paper proof of the fraction interpretation, the reduction to complete lists of tuples and definability
+      with internal parameters. The finite-rank unit equation theorem is an external input here.
+  - source: Section 4, Lemma 4.1
+    status: not-formalized
+    note: Paper proof for indecomposables in the unit quotient, the joint orbit of enumerations and removal
+      of invariant lists of constants.
+  - source: Section 5, Lemma 5.1
+    status: not-formalized
+    note: Paper proof by the witness criterion for elementary substructures, including the rational lines
+      in the ultrapower.
+  - source: Proposition 5.2 and (5.1)
+    status: not-formalized
+    note: Paper proof of the finite-set and type assertions and the general lifting construction. The
+      explicit two-dimensional maps in Example 7.6 have separate proofs in Lean.
+  - source: Section 6 and (6.1)
+    status: not-formalized
+    note: Paper proof of the finite-unit case of Proposition 5.2, its type converse and the common-coset
+      condition on the unweighted group entries.
+  - source: Examples 7.1, 7.2 and 7.3
+    status: not-formalized
+    note: Paper arguments for one generator, the pairs 2 and 3 or 3 and 5, and algebraically independent
+      generators.
+  - source: Examples 7.4 and 7.5
+    status: not-formalized
+    note: The arithmetic equation is checked for all bases at least two. The quadratic conjugation and
+      nondefinability argument, Laurent reduction, and applications of Theorem 1.2 are on paper.
+  - source: Example 7.6 beyond the exponent maps
+    status: not-formalized
+    note: The identification with the complex monoid, computation of its units and fraction group, and
+      use of the ultrapower lemma are on paper.
 acknowledgements: Noah Schweber posed the problem. The statement used here was contributed by deepqntm.
   AIagentPRO78 proposed an earlier formulation. James E. Hanson and pastebee pointed out related real-field
   work in the original discussion.

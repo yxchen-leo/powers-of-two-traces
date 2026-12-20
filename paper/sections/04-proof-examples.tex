@@ -1,4 +1,4 @@
-\section{Proof of the criterion}
+\section{Proof of the criterion}\label{sec:criterion-proof}
 
 We return to multiplicative notation. For finite $U$, each compatible
 $\eta$ is an automorphism of $\mathcal G$, and every element is a
@@ -9,27 +9,34 @@ In fact for finite tuples from $H$, having the same parameter-free
 type in $\mathcal G$ is equivalent to being related by a compatible
 pair. For the converse to Proposition~\ref{prop:acl}, express the
 tuple as words in the generators $B$ from Lemma~\ref{lem:orbit}.
-Quantifying enumerations in the orbit there defines its finite set
-of images. Any tuple of the same type must belong to that set.
+Evaluating the words on the first list of each pair in the joint
+orbit of Lemma~\ref{lem:orbit} gives precisely the possible images of
+the tuple. The image set is finite and definable without parameters.
+Any tuple of the same type must belong to that set.
 
 \begin{proof}[Proof of Theorem~\ref{th:main}]
-Finiteness is Lemma~\ref{lem:orbit}. Suppose first that
-$\mathcal C(D)$ holds. Fix nonzero rational coefficients $a_i$ and
-consider all minimal relations
-\[
- \sum_i a_i g_i=0,\qquad g_i\in G .
-\]
-For a chosen $j$ the normalized tuples $(g_i/g_j)_{i\ne j}$
-form a finite set by the unit equation theorem. It is parameter-free
-ambient definable, since $G$ is so definable and minimality requires
-only finitely many inequations. By the fraction interpretation the set
-is parameter-free definable in $\mathcal G$. Projecting onto each
-coordinate and using Proposition~\ref{prop:acl} gives
+The set of compatible pairs is finite by Lemma~\ref{lem:orbit}.
+For the equivalence, fix nonzero rational coefficients $a_i$ on
+a finite index set $I$ with at least two elements. Call $\sum_{i\in I}a_i g_i=0$
+with $g_i\in G$ \emph{minimal} if
+$\sum_{i\in F}a_i g_i\ne0$ for every nonempty proper subset $F$ of $I$.
+
+\head{Necessity}
+Suppose $\mathcal C(D)$ holds. Fix $j\in I$. In a minimal relation
+the normalized tuple $(g_i/g_j)_{i\ne j}$ belongs to $R_{I,j}$
+of~\eqref{eq:list}. The set $R_{I,j}$ is finite by the consequence
+of \cite[Theorem~1.1]{ESS} stated in Section~\ref{sec:ratios}.
+It is parameter-free ambient definable because $G$ is, and the
+coefficients in \eqref{eq:list} are rational. By the interpretation
+in Section~\ref{sec:ratios} it is therefore definable without
+parameters in $\mathcal G$. Its coordinate projections are finite,
+so Proposition~\ref{prop:acl} gives
 \begin{equation}\label{eq:coset}
- \text{every minimal rational relation lies in one coset of }H.
+ \sum_{i\in I} a_i g_i=0\ \text{minimal}
+ \quad\Longrightarrow\quad g_i/g_j\in H\quad(i,j\in I).
 \end{equation}
 
-If the $t_i$ were algebraically dependent over $\Q(H)$, clearing
+\noindent\textbf{(1)} If the $t_i$ were algebraically dependent over $\Q(H)$, clearing
 denominators and collecting exponents would give
 \[
  \sum_\nu c_\nu t^\nu=0,\qquad
@@ -39,59 +46,81 @@ Here the span is a subring since $H$ is a group. Expand each coefficient
 as a rational linear combination of elements of $H$. Distinct
 exponents give distinct cosets modulo $H$. A decomposition of the
 expanded sum into minimal zero subsums and \eqref{eq:coset} would
-force each $c_\nu t^\nu$ to vanish separately, a contradiction.
-For the second condition observe that the zero set in $G^n$ of
-each rational polynomial is internally definable without parameters.
-Proposition~\ref{prop:acl} therefore gives preservation of all these
-equalities on $H$ by every compatible $\eta$. This is the required
-field extension property.
+give $c_\nu t^\nu=0$ for every exponent, a contradiction.
 
-Conversely suppose both conditions hold. Every element of $G$ has a
-unique expression $ht^\nu$ with $h\in H$ and $\nu\in\Z^l$.
-Algebraic independence implies that a vanishing finite Laurent sum
-in the $t_i$ with coefficients from $\Q(H)$ vanishes separately at
-each exponent. Applying this to a minimal rational relation gives
-\eqref{eq:coset}. Thus the full normalized solution lists needed
-in Lemma~\ref{lem:ratios} for rational coefficients lie in powers
-of $H$. A compatible $\eta$ extends to a field automorphism on
-$\Q(H)$ and hence permutes each full list, preserving all the required
-nonvanishings as well. Lemma~\ref{lem:orbit} removes the constants
-from the disjunctions of ratio tests. This defines the polynomial
-traces internally without parameters. Lemma~\ref{lem:bounded} and
-translation of the interpreted group back to $D$ now give
-$\mathcal C(D)$.
+\noindent\textbf{(2)} By $\mathcal C(D)$ and the interpretation
+in Section~\ref{sec:ratios}, the zero set in $G^n$ of every rational
+polynomial is parameter-free definable in $\mathcal G$.
+Hence Proposition~\ref{prop:acl} implies that $\eta$ preserves
+all rational polynomial equalities on $H$ in both directions.
+As explained after Theorem~\ref{th:main}, $\eta$ preserves the
+presentation ideal and extends to a field automorphism of $\Q(H)$.
+
+\head{Sufficiency}
+Assume (1) and (2). Every element of $G$ has a unique expression
+$ht^\nu$ with $h\in H$ and $\nu\in\Z^l$.
+
+\noindent\textbf{(1)} Algebraic independence implies that a finite
+Laurent sum in the $t_i$ with coefficients in $\Q(H)$ vanishes
+only if every coefficient is zero. In a minimal rational relation,
+terms with a common exponent therefore form a zero subsum.
+Minimality leaves just one exponent, proving~\eqref{eq:coset}.
+Every tuple in $R_{I,j}$ gives a minimal relation by taking $g_j=1$
+and $g_i=y_i$ for $i\ne j$. Indeed, a proper zero subsum containing $j$
+would have a zero complementary sum, contrary to~\eqref{eq:list}.
+Thus $R_{I,j}\subseteq H^{I\setminus\{j\}}$.
+
+\noindent\textbf{(2)} For a compatible pair, the extension of
+$\eta$ to $\Q(H)$ preserves both the equation and every subsum
+inequality in~\eqref{eq:list}. Thus $\eta$ permutes the full list
+$R_{I,j}$. The argument following Lemma~\ref{lem:orbit} removes
+the constants from the ratio tests in Lemma~\ref{lem:ratios}.
+We have now defined the traces of rational polynomial equalities
+without parameters. Lemma~\ref{lem:bounded} reduces ambient formulas
+to these equalities with quantifiers over $D$. Translating back
+from $\mathcal G$ to $D_{\rm gr}$ proves $\mathcal C(D)$.
 \end{proof}
 
 \section{Examples and limits of the automorphism test}\label{sec:examples}
 
+The first two examples use Theorem~\ref{th:finite} to compare
+graph automorphisms with field automorphisms. We then vary the
+independence assumption and examine whether compatible pairs lift
+to the fraction group.
+
 \begin{exmp}[One generator]
 If $\lambda$ has infinite multiplicative order, then
 $\{\lambda^n:n\ge0\}$ has trivial units and one irreducible nonunit.
-Every automorphism is the identity. Thus $\mathcal C$ holds. If
+Every graph automorphism fixes this generator, so $\mathcal C(D)$ holds. If
 $\lambda$ has finite order, the monoid is a cyclic group of roots
 of unity. Every group automorphism extends to the corresponding
-cyclotomic field, so again $\mathcal C$ holds.
+cyclotomic field, so again $\mathcal C(D)$ holds.
 \end{exmp}
 
 \begin{exmp}[Two integer generators]
 In the monoid generated by $2,3$, the element $1$ is definable,
-$1+1=2$ defines $2$, and $1+2=3$ defines $3$. The automorphism
-test succeeds. In the monoid generated by $3,5$ the addition graph
-is empty by parity. Unique factorization makes interchange of the
-generators an internal automorphism, yet $\{3\}$ is defined without
-parameters in the ambient field. Thus $\mathcal C$ fails.
+$1+1=2$ defines $2$, and $1+2=3$ defines $3$.
+Thus $D_{\rm gr}$ has only the identity automorphism and $\mathcal C(D)$ holds.
+In the monoid generated by $3,5$ the addition graph
+is empty by parity. By unique factorization, interchanging the
+generators gives a graph automorphism. It moves $3$, yet $\{3\}$ is defined without
+parameters in the ambient field. Thus $\mathcal C(D)$ fails.
 \end{exmp}
 
 \begin{exmp}[Independent generators]
-If the generators are algebraically independent over $\Q$, every
-permutation extends to their rational function field. This proves
-$\mathcal C$ for their nonnegative powers. For the group obtained
-by allowing all integer powers, $S$ is empty by comparison of
-Laurent monomials, $H=\{1\}$, and the general criterion also applies
-when the list is nonempty.
+For algebraically independent $\lambda_1,\ldots,\lambda_s$,
+every permutation extends to the rational function field.
+By Theorem~\ref{th:finite}, $\mathcal C(D)$ holds for
+$D=\{\prod_i\lambda_i^{m_i}: \mathbf m\in\N^s\}$.
+Allowing all $\mathbf m\in\Z^s$ gives a group. For $s>0$ it has
+infinitely many units and $S$ is empty by independence of the Laurent
+monomials. Hence $H=\{1\}$ by~\eqref{eq:H}. The generators lift a
+basis of $G/H$, and the identity of $H$ extends to $\Q$.
+Theorem~\ref{th:main} now gives $\mathcal C(D)$ also for this group.
+For $s=0$ both constructions give $\{1\}$.
 \end{exmp}
 
-\begin{exmp}[Invariance under all actual automorphisms is insufficient]
+\begin{exmp}[Invariance under all actual automorphisms is insufficient]\label{ex:cyclic}
 Let $\lambda=(3+\sqrt5)/2$ and $D=\lambda^\Z$. Since $\lambda>2$,
 two elements below $1$ sum to at most $2/\lambda<1$, and all
 elements are positive. Thus $S$ is empty and $H=\{1\}$.
@@ -102,16 +131,19 @@ rational polynomial equality. Yet the finite set
  \{x\in D:x^2-3x+1=0\}=\{\lambda,\lambda^{-1}\}
 \]
 cannot be defined internally without parameters, by
-Proposition~\ref{prop:acl}. The independence condition fails.
+Proposition~\ref{prop:acl}.
+Here $\lambda$ lifts a basis of $G/H$ but is algebraic over $\Q$,
+so condition (1) of Theorem~\ref{th:main} fails.
 \end{exmp}
 
-\begin{exmp}[Units and nonunits together]
+\begin{exmp}[Units and nonunits together]\label{ex:mixed}
 Take $D=\{2^m t^n:m\ge0,\ n\in\Z\}$ for transcendental $t$.
 Comparing Laurent coefficients reduces $x+y=1$ in $G$ to
-$2^a+2^b=1$ for $a,b\in\Z$. Ordering $a\le b$ gives $b=-1$
-and then $a=-1$. Thus $S=\{(1/2,1/2)\}$ and $H=2^\Z$.
-Each compatible $\eta$ fixes $1/2$, and $t$ is transcendental over
-$\Q(H)=\Q$. Both conditions hold.
+$2^a+2^b=1$ for $a,b\in\Z$. Both exponents must be negative, so each power is at most $1/2$.
+Equality requires $a=b=-1$. Thus $S=\{(1/2,1/2)\}$ and $H=2^\Z$.
+The class of $t$ is a basis of $G/H$, and $t$ is transcendental
+over $\Q(H)=\Q$. Each compatible $\eta$ fixes $1/2$ and hence
+is the identity on $H$. Theorem~\ref{th:main} gives $\mathcal C(D)$.
 \end{exmp}
 
 \begin{exmp}[A compatible pair without a common lift]\label{ex:nolift}
@@ -123,26 +155,51 @@ In exponent coordinates on $G=\langle 2,t\rangle\simeq\Z^2$, this is
 \]
 Indeed at each positive $m$ we may realize every residue of $j$
 with the first of the $m$ factors, then adjust by units.
-Here $P=\Z\times(\Z/5\Z)$ and $P_+$ contains the zero element and
-all pairs with positive first coordinate. As above $H=\langle2\rangle$.
+As in Example~\ref{ex:mixed}, the fraction group is
+$\langle 2,t\rangle$, $S=\{(1/2,1/2)\}$ and $H=\langle 2\rangle$.
+Now $U=\{0\}\times5\Z$ in exponent coordinates, so
+\[
+ P=\Z\times(\Z/5\Z),\qquad
+ P_+=\{0\}\cup(\Z_{>0}\times\Z/5\Z).
+\]
 The identity on $H$ is compatible with
-$\beta(m,\bar j)=(m,2\bar j)$. A lifting automorphism would send
-the first standard vector to itself and the second to $(0,k)$ with
-$k\equiv2\bmod5$. Its determinant $k$ could not be $\pm1$.
-In contrast, for every $n$ one can choose such a $k$ coprime to $n!$
-by prescribing residue $1$ at each other prime dividing $n!$.
-These are the finite-index maps used in Lemma~\ref{lem:pure}.
+$\beta(m,\bar j)=(m,2\bar j)$. Indeed, multiplication by $3$
+inverts multiplication by $2$ modulo $5$, and $\beta$ preserves
+$P_+$ and fixes $\pi(H)$ pointwise. A common lifting automorphism
+would fix the first standard vector and map the second to $(0,k)$
+with $k\equiv2\bmod5$. Its determinant $k$ could not be $\pm1$.
+
+For each $n\ge1$, choose a positive $k\equiv2\bmod5$ that is
+$1$ modulo every other prime dividing $n!$. Then
+$(m,j)\mapsto(m,kj)$ fixes $H$, induces $\beta$, and has image
+$\Z\times k\Z$ of index $k$ coprime to $n!$. This is the construction
+in Proposition~\ref{prop:acl} for the given pair. The resulting
+sequence meets the hypotheses of Lemma~\ref{lem:pure}.
 \end{exmp}
 
-\section{Formalization scope}
-The Lean theorem \texttt{DyadicTrace.internalize} proves the
-parameter-free conclusion of Theorem~\ref{th:dyadic} for the
-relational languages of \cite{MO}. It covers arbitrary finite arity,
-including zero. The formal question asks for the existence of an
-additional relation. The theorem \texttt{OMA.disproof} proves its
-negation. In particular, the existing formal language has no constants
-for arbitrary complex numbers. The code handles exceptional fibres by finite splitting and
-implements binary carries. It does not invoke the unit equation
-theorem. The step allowing arbitrary complex constants, the general
-monoid criterion, and the examples in Section~\ref{sec:examples}
-are arguments on paper.
+\section{Scope of the Lean proofs}\label{sec:formal}
+The formal question associated with \cite{MO} asks whether for some
+$n\ge0$ an ambient formula without parameters has a trace on
+$(2^\N)^n$ that no parameter-free formula in the two graphs defines.
+Both languages use equality and ternary graphs. Only the ambient
+language has a predicate for the powers of two. The Lean theorem
+\texttt{OMA.disproof} negates this existence assertion using
+\texttt{DyadicTrace.internalize}.
+
+The formal proof of Lemma~\ref{lem:bounded} uses the graph language
+and represents boundedness by closure under polynomial tests, Boolean
+operations and quantification over the given countable set.
+For Theorem~\ref{th:dyadic}, \texttt{DyadicTrace.with\_parameters}
+treats arbitrary complex parameters as a tuple of additional free
+variables. The internal formula has only the original $n$ free
+variables. Taking the additional tuple empty recovers the negation
+of the formal question, including when $n=0$.
+
+Lean also checks the calculation of $x^a+x^b=1$ for real $x\ge2$
+and integer exponents, and the exponent maps in
+Example~\ref{ex:nolift}, including the index and obstruction to
+lifting. The classification in Theorems~\ref{th:finite}
+and~\ref{th:main}, its group-theoretic and model-theoretic
+arguments in Sections~\ref{sec:ratios} to~\ref{sec:criterion-proof},
+and the applications of that classification in Section~\ref{sec:examples}
+are proved in the text.

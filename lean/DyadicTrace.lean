@@ -1,22 +1,25 @@
-import PowersSpec
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.Analysis.Complex.Cardinality
-import Mathlib.Data.Set.Card
-import Mathlib.ModelTheory.Definability
-import Mathlib.Tactic.Push
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.ByContra
-import Mathlib.Tactic.Contrapose
-import Mathlib.Tactic.Tauto
-import Mathlib.Tactic.Choose
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Linarith
-import Mathlib.Combinatorics.Colex
+module
 
+public import PowersSpec
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Analysis.Complex.Cardinality
+public import Mathlib.Data.Set.Card
+public import Mathlib.ModelTheory.Definability
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.ByContra
+public import Mathlib.Tactic.Contrapose
+public import Mathlib.Tactic.Tauto
+public import Mathlib.Tactic.Choose
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Combinatorics.Colex
+
+@[expose] public section
 -- Problem: Are the natural powers of two conservatively embedded in the complex field?
 -- Credit: @yxchen-leo
--- Adaptation: imports and target name adjusted for the standalone project.
+-- Adaptation: generalize boundedness to any countable predicate. See NOTICE.
 
 /-
 # Traces on the nonnegative powers of two
@@ -44,37 +47,12 @@ namespace DyadicTrace
 
 open OMA.S_mo_484017 FirstOrder Polynomial
 
+
+variable {E₀ : Set ℂ}
+
 section
 
 variable {A B E : Type} {S : (A → ℂ) → Prop} {R : (B → ℂ) → Prop}
-
-/-- Ring expressions on a parameter space with the indicated generators. -/
-inductive Expr (S : (A → ℂ) → Prop) : (A → ℂ) → Prop
-  | gen {f} : S f → Expr S f
-  | zero : Expr S (fun _ => 0)
-  | one : Expr S (fun _ => 1)
-  | add {f g} : Expr S f → Expr S g → Expr S (fun a => f a + g a)
-  | neg {f} : Expr S f → Expr S (fun a => -f a)
-  | mul {f g} : Expr S f → Expr S g → Expr S (fun a => f a * g a)
-
-/-- Adjoin a coordinate of the given sort. -/
-def more (S : (A → ℂ) → Prop) (v : E → ℂ) : (A × E → ℂ) → Prop :=
-  fun t => t = (fun a => v a.2) ∨ ∃ f, S f ∧ t = (fun a => f a.1)
-
-abbrev D := ↥powersOfTwo
-
-def dv (u : D) : ℂ := u.val
-
-/-- A polynomial test, Boolean operations, and quantification over the powers. -/
-inductive BD : {A : Type} → ((A → ℂ) → Prop) → (A → Prop) → Prop
-  | atom {A : Type} {S : (A → ℂ) → Prop} {f} :
-      Expr S f → BD S (fun a => f a = 0)
-  | neg {A : Type} {S : (A → ℂ) → Prop} {P} :
-      BD S P → BD S (fun a => ¬ P a)
-  | conj {A : Type} {S : (A → ℂ) → Prop} {P Q} :
-      BD S P → BD S Q → BD S (fun a => P a ∧ Q a)
-  | someD {A : Type} {S : (A → ℂ) → Prop} {P} :
-      BD (more S dv) P → BD S (fun a => ∃ u : D, P (a,u))
 
 variable {f g : A → ℂ} {P Q : A → Prop}
 
@@ -115,24 +93,24 @@ lemma Expr.fst (hf : Expr S f) (v : E → ℂ) :
 lemma Expr.snd (S : (A → ℂ) → Prop) (v : E → ℂ) :
     Expr (more S v) (fun a => v a.2) := .gen (.inl rfl)
 
-lemma BD.congr (h : BD S P) (e : ∀ x, P x ↔ Q x) : BD S Q :=
+lemma BD.congr (h : BD E₀ S P) (e : ∀ x, P x ↔ Q x) : BD E₀ S Q :=
   (funext (fun x => propext (e x))) ▸ h
 
-lemma BD.tru : BD S (fun _ => True) := (BD.atom Expr.zero).congr fun _ => by simp
+lemma BD.tru : BD E₀ S (fun _ => True) := (BD.atom Expr.zero).congr fun _ => by simp
 
-lemma BD.fls : BD S (fun _ => False) := BD.tru.neg.congr fun _ => by simp
+lemma BD.fls : BD E₀ S (fun _ => False) := BD.tru.neg.congr fun _ => by simp
 
-lemma BD.disj (p : BD S P) (q : BD S Q) : BD S (fun a => P a ∨ Q a) :=
+lemma BD.disj (p : BD E₀ S P) (q : BD E₀ S Q) : BD E₀ S (fun a => P a ∨ Q a) :=
   (p.neg.conj q.neg).neg.congr fun a => by tauto
 
-lemma BD.allD {P : A × D → Prop} (p : BD (more S dv) P) :
-    BD S (fun a => ∀ u, P (a,u)) :=
+lemma BD.allD {P : A × ↥E₀ → Prop} (p : BD E₀ (more S (point E₀)) P) :
+    BD E₀ S (fun a => ∀ u, P (a,u)) :=
   (BD.someD p.neg).neg.congr fun a => by simp
 
 lemma BD.iAll {ι : Type} [Finite ι] {T : ι → A → Prop}
-    (h : ∀ i, BD S (T i)) : BD S (fun a => ∀ i, T i a) := by
+    (h : ∀ i, BD E₀ S (T i)) : BD E₀ S (fun a => ∀ i, T i a) := by
   classical
-  have aux (s : Finset ι) : BD S (fun a => ∀ i ∈ s, T i a) := by
+  have aux (s : Finset ι) : BD E₀ S (fun a => ∀ i ∈ s, T i a) := by
     induction s using Finset.induction_on with
     | empty => simp; exact BD.tru
     | insert i s hi ih => exact ((h i).conj ih).congr fun a => by simp
@@ -140,22 +118,22 @@ lemma BD.iAll {ι : Type} [Finite ι] {T : ι → A → Prop}
   simpa using aux Finset.univ
 
 lemma BD.iEx {ι : Type} [Finite ι] {T : ι → A → Prop}
-    (h : ∀ i, BD S (T i)) : BD S (fun a => ∃ i, T i a) :=
+    (h : ∀ i, BD E₀ S (T i)) : BD E₀ S (fun a => ∃ i, T i a) :=
   (BD.iAll (T := fun i a => ¬ T i a) (fun i => (h i).neg)).neg.congr fun _ => by simp
 
-lemma BD.pull (p : BD S P) (m : B → A)
-    (h : ∀ x, S x → Expr R (fun b => x (m b))) : BD R (fun b => P (m b)) := by
+lemma BD.pull (p : BD E₀ S P) (m : B → A)
+    (h : ∀ x, S x → Expr R (fun b => x (m b))) : BD E₀ R (fun b => P (m b)) := by
   induction p generalizing B with
   | atom he => exact .atom (he.pull m h)
   | neg _ ih => exact (ih m h).neg
   | conj _ _ ih jh => exact (ih m h).conj (jh m h)
   | someD _ ih =>
-    refine BD.someD (ih (B := B × D) (R := more R dv) (fun b => (m b.1,b.2)) ?_)
+    refine BD.someD (ih (B := B × ↥E₀) (R := more R (point E₀)) (fun b => (m b.1,b.2)) ?_)
     rintro _ (rfl | ⟨f,hf,rfl⟩)
     · exact Expr.snd _ _
     · exact (h _ hf).fst _
 
-lemma BD.fst (p : BD S P) (v : E → ℂ) : BD (more S v) (fun b => P b.1) :=
+lemma BD.fst (p : BD E₀ S P) (v : E → ℂ) : BD E₀ (more S v) (fun b => P b.1) :=
   p.pull Prod.fst (fun x hx => .gen (.inr ⟨x,hx,rfl⟩))
 
 end
@@ -187,7 +165,7 @@ lemma PF.const {f : A → ℂ} (hf : Expr S f) : PF S (fun a => C (f a)) := by
   by_cases h : i = 0
   · subst i
     simpa using hf
-  · simpa only [coeff_C, if_neg (Ne.symm h), if_neg h] using (Expr.zero (S := S))
+  · simpa only [coeff_C, ite_eq_right (Ne.symm h), ite_eq_right h] using (Expr.zero (S := S))
 
 lemma PF.var : PF S (fun _ => X) := by
   refine ⟨⟨1,by simp⟩,?_⟩
@@ -195,7 +173,7 @@ lemma PF.var : PF S (fun _ => X) := by
   by_cases h : i = 1
   · subst i
     simpa using (Expr.one (S := S))
-  · simpa only [coeff_X, if_neg (Ne.symm h), if_neg h] using (Expr.zero (S := S))
+  · simpa only [coeff_X, ite_eq_right (Ne.symm h), ite_eq_right h] using (Expr.zero (S := S))
 
 lemma PF.add (hp : PF S p) (hq : PF S q) : PF S (fun a => p a + q a) := by
   obtain ⟨m,hm⟩ := hp.deg
@@ -231,7 +209,7 @@ lemma PF.pow (hp : PF S p) (n : ℕ) : PF S (fun a => (p a)^n) := by
   | zero => simpa using (PF.one (S := S))
   | succ n ih => simp only [pow_succ]; exact ih.mul hp
 
-lemma PF.isZero (hp : PF S p) : BD S (fun a => p a = 0) := by
+lemma PF.isZero (hp : PF S p) : BD E₀ S (fun a => p a = 0) := by
   obtain ⟨n,hn⟩ := hp.deg
   apply (BD.iAll (T := fun i : Fin (n+1) => fun a => (p a).coeff i.val = 0)
     (fun i => BD.atom (hp.coeff i.val))).congr
@@ -246,7 +224,7 @@ lemma PF.isZero (hp : PF S p) : BD S (fun a => p a = 0) := by
   · intro h i
     simp [h]
 
-lemma PF.less (hp : PF S p) (n : ℕ) : BD S (fun a => (p a).natDegree < n) := by
+lemma PF.less (hp : PF S p) (n : ℕ) : BD E₀ S (fun a => (p a).natDegree < n) := by
   obtain ⟨m,hm⟩ := hp.deg
   by_cases hn : n = 0
   · simp [hn]; exact BD.fls
@@ -264,7 +242,7 @@ lemma PF.less (hp : PF S p) (n : ℕ) : BD S (fun a => (p a).natDegree < n) := b
   · intro h i
     exact coeff_eq_zero_of_natDegree_lt (by omega)
 
-lemma PF.degree (hp : PF S p) (n : ℕ) : BD S (fun a => (p a).natDegree = n) :=
+lemma PF.degree (hp : PF S p) (n : ℕ) : BD E₀ S (fun a => (p a).natDegree = n) :=
   ((hp.less (n+1)).conj (hp.less n).neg).congr fun a => by omega
 
 lemma Expr.poly {f : B → ℂ} (hf : Expr R f) (g : A → ℂ → B)
@@ -383,7 +361,7 @@ theorem PF.divide (hp : PF S p) (hq : PF S q) {d : ℕ} (hd : 0 < d) :
 
 /-- Detect a root outside one exceptional zero set. -/
 theorem PF.hits (hp : PF S p) (hq : PF S q) {d : ℕ} (hd : 0 < d) :
-    ∃ T, BD S T ∧ ∀ a, (p a).natDegree = d →
+    ∃ T, BD E₀ S T ∧ ∀ a, (p a).natDegree = d →
       (T a ↔ ∃ z, (p a).eval z = 0 ∧ (q a).eval z ≠ 0) := by
   obtain ⟨r,hr,e⟩ := hp.divide (hp.deriv.mul hq) hd
   refine ⟨_,hr.isZero.neg,?_⟩
@@ -409,7 +387,7 @@ def rootsMeet (L : ι → A → ℂ[X]) (q : A → ℂ[X]) (a : A) : Prop :=
 /-- A nonzero polynomial vanishing at all common roots serves as a pivot.
 An equation not divisible by the pivot produces a pivot of lower degree. -/
 theorem pivotTest (hl : ∀ i, PF S (L i)) (hq : PF S q) (n : ℕ) (hp : PF S p) :
-    ∃ T, BD S T ∧ ∀ a, p a ≠ 0 → (p a).natDegree ≤ n →
+    ∃ T, BD E₀ S T ∧ ∀ a, p a ≠ 0 → (p a).natDegree ≤ n →
       (∀ z, (∀ i, (L i a).eval z = 0) → (p a).eval z = 0) →
       (T a ↔ rootsMeet L q a) := by
   classical
@@ -425,13 +403,13 @@ theorem pivotTest (hl : ∀ i, PF S (L i)) (hq : PF S q) (n : ℕ) (hp : PF S p)
     exact hn (eq.trans (by simp [he]))
   | succ n ih =>
     obtain ⟨low,hlo,low_eq⟩ := ih hp
-    obtain ⟨good,hg,hgood⟩ := hp.hits hq (Nat.succ_pos n)
+    obtain ⟨good,hg,hgood⟩ := hp.hits (E₀ := E₀) hq (Nat.succ_pos n)
     choose rem hrem red using fun i => hp.divide (hl i) (Nat.succ_pos n)
     choose T hT hte using fun i => ih (hrem i)
-    have hz := BD.iAll (T := fun i a => rem i a = 0) (fun i => (hrem i).isZero)
-    have hnz := BD.iEx (T := fun i a => rem i a ≠ 0 ∧ T i a)
+    have hz := BD.iAll (E₀ := E₀) (T := fun i a => rem i a = 0) (fun i => (hrem i).isZero)
+    have hnz := BD.iEx (E₀ := E₀) (T := fun i a => rem i a ≠ 0 ∧ T i a)
       (fun i => (hrem i).isZero.neg.conj (hT i))
-    have d := hp.degree (n+1)
+    have d := hp.degree (E₀ := E₀) (n+1)
     refine ⟨_, (d.neg.conj hlo).disj (d.conj ((hz.conj hg).disj hnz)), ?_⟩
     intro a hne hd inc
     by_cases he : (p a).natDegree = n+1
@@ -458,12 +436,12 @@ theorem pivotTest (hl : ∀ i, PF S (L i)) (hq : PF S q) (n : ℕ) (hp : PF S p)
         low_eq a hne (by omega) inc
 
 /-- Pure-field projection by elementary univariate elimination. -/
-theorem projectRoots (hl : ∀ i, PF S (L i)) (hq : PF S q) : BD S (rootsMeet L q) := by
+theorem projectRoots (hl : ∀ i, PF S (L i)) (hq : PF S q) : BD E₀ S (rootsMeet L q) := by
   classical
   choose n hn using fun i => (hl i).deg
-  choose T hT hte using fun i => pivotTest hl hq (n i) (hl i)
-  have all := BD.iAll (T := fun i a => L i a = 0) (fun i => (hl i).isZero)
-  have sel := BD.iEx (T := fun i a => L i a ≠ 0 ∧ T i a)
+  choose T hT hte using fun i => pivotTest (E₀ := E₀) hl hq (n i) (hl i)
+  have all := BD.iAll (E₀ := E₀) (T := fun i a => L i a = 0) (fun i => (hl i).isZero)
+  have sel := BD.iEx (E₀ := E₀) (T := fun i a => L i a ≠ 0 ∧ T i a)
     (fun i => (hl i).isZero.neg.conj (hT i))
   apply ((all.conj hq.isZero.neg).disj sel).congr
   intro a
@@ -502,7 +480,7 @@ def Patch (S : (A → ℂ) → Prop) (J : A → ℂ → Prop) : Prop :=
 
 variable {J : A → ℂ → Prop} {p : A → ℂ[X]}
 
-theorem Patch.nonempty (h : Patch S J) : BD S (fun a => ∃ z, J a z) := by
+theorem Patch.nonempty (h : Patch S J) : BD E₀ S (fun a => ∃ z, J a z) := by
   obtain ⟨ι,hi,L,q,hl,hq,e⟩ := h
   exact (projectRoots hl hq).congr fun a => exists_congr (fun z => (e a z).symm)
 
@@ -539,19 +517,19 @@ theorem Patch.no (h : Patch S J) (hp : PF S p) :
   tauto
 
 /-- Bounded formulas displayed with one distinguished complex parameter. -/
-inductive View : {A : Type} → ((A → ℂ) → Prop) → (A → ℂ → Prop) → Prop
+inductive View (E₀ : Set ℂ) : {A : Type} → ((A → ℂ) → Prop) → (A → ℂ → Prop) → Prop
   | atom {A : Type} {S : (A → ℂ) → Prop} {p : A → ℂ[X]} :
-      PF S p → View S (fun a z => (p a).eval z = 0)
+      PF S p → View E₀ S (fun a z => (p a).eval z = 0)
   | neg {A : Type} {S : (A → ℂ) → Prop} {P} :
-      View S P → View S (fun a z => ¬ P a z)
+      View E₀ S P → View E₀ S (fun a z => ¬ P a z)
   | conj {A : Type} {S : (A → ℂ) → Prop} {P Q} :
-      View S P → View S Q → View S (fun a z => P a z ∧ Q a z)
+      View E₀ S P → View E₀ S Q → View E₀ S (fun a z => P a z ∧ Q a z)
   | someD {A : Type} {S : (A → ℂ) → Prop} {P} :
-      View (more S dv) P → View S (fun a z => ∃ u : D, P (a,u) z)
+      View E₀ (more S (point E₀)) P → View E₀ S (fun a z => ∃ u : ↥E₀, P (a,u) z)
 
-lemma BD.view {P : B → Prop} (hP : BD R P) (g : A → ℂ → B)
+lemma BD.view {P : B → Prop} (hP : BD E₀ R P) (g : A → ℂ → B)
     (h : ∀ x, R x → ∃ p : A → ℂ[X], PF S p ∧ ∀ a z, x (g a z) = (p a).eval z) :
-    View S (fun a z => P (g a z)) := by
+    View E₀ S (fun a z => P (g a z)) := by
   induction hP generalizing A with
   | @atom _ _ f hf =>
     obtain ⟨p,hp,e⟩ := hf.poly g h
@@ -560,14 +538,14 @@ lemma BD.view {P : B → Prop} (hP : BD R P) (g : A → ℂ → B)
   | neg _ ih => exact (ih g h).neg
   | conj _ _ ih jh => exact (ih g h).conj (jh g h)
   | someD _ ih =>
-    refine .someD (ih (S := more S dv) (fun b z => (g b.1 z,b.2)) ?_)
+    refine .someD (ih (S := more S (point E₀)) (fun b z => (g b.1 z,b.2)) ?_)
     rintro _ (rfl | ⟨f,hf,rfl⟩)
     · exact ⟨_, PF.const (Expr.snd _ _), fun _ _ => by simp⟩
     · obtain ⟨p,hp,ep⟩ := h f hf
       exact ⟨_,hp.fst _,fun b => ep b.1⟩
 
-lemma BD.distinguish {P : A × ℂ → Prop} (hP : BD (more S id) P) :
-    View S (fun a z => P (a,z)) := by
+lemma BD.distinguish {P : A × ℂ → Prop} (hP : BD E₀ (more S id) P) :
+    View E₀ S (fun a z => P (a,z)) := by
   apply hP.view (fun a z => (a,z))
   rintro _ (rfl | ⟨f,hf,rfl⟩)
   · exact ⟨_, PF.var, fun _ _ => by simp⟩
@@ -582,22 +560,22 @@ variable {A B E : Type} {S : (A → ℂ) → Prop} {R : (B → ℂ) → Prop}
 /-- Either a test splits the cell, allowing a smaller search for the target,
 or the observed formula has the same truth value everywhere on the cell.
 H is a promise, for example an upper bound on the size of the cell. -/
-def Scan (S : (A → ℂ) → Prop) (J P : A → ℂ → Prop) (T H : A → Prop) : Prop :=
-  ∃ cut hit val : A → Prop, BD S cut ∧ BD S hit ∧ BD S val ∧
+def Scan (E₀ : Set ℂ) (S : (A → ℂ) → Prop) (J P : A → ℂ → Prop) (T H : A → Prop) : Prop :=
+  ∃ cut hit val : A → Prop, BD E₀ S cut ∧ BD E₀ S hit ∧ BD E₀ S val ∧
     ∀ a, H a → (cut a → (hit a ↔ T a)) ∧
       (¬ cut a → ∀ z, J a z → (P a z ↔ val a))
 
 variable {J P Q : A → ℂ → Prop} {T H : A → Prop}
 
-lemma Scan.neg (p : Scan S J P T H) :
-    Scan S J (fun a z => ¬ P a z) T H := by
+lemma Scan.neg (p : Scan E₀ S J P T H) :
+    Scan E₀ S J (fun a z => ¬ P a z) T H := by
   obtain ⟨c,t,v,hc,ht,hv,e⟩ := p
   refine ⟨_,_,_,hc,ht,hv.neg,?_⟩
   intro a ha
   exact ⟨(e a ha).1,fun hn z h => not_congr ((e a ha).2 hn z h)⟩
 
-lemma Scan.conj (p : Scan S J P T H) (q : Scan S J Q T H) :
-    Scan S J (fun a z => P a z ∧ Q a z) T H := by
+lemma Scan.conj (p : Scan E₀ S J P T H) (q : Scan E₀ S J Q T H) :
+    Scan E₀ S J (fun a z => P a z ∧ Q a z) T H := by
   obtain ⟨c,t,v,hc,ht,hv,e⟩ := p
   obtain ⟨d,u,w,hd,hu,hw,f⟩ := q
   refine ⟨_,_,_,hc.disj hd,(hc.conj ht).disj (hd.conj hu),hv.conj hw,?_⟩
@@ -616,9 +594,9 @@ lemma Scan.conj (p : Scan S J P T H) (q : Scan S J Q T H) :
     exact and_congr ((e a ha).2 (fun h0 => h (.inl h0)) z hz)
       ((f a ha).2 (fun h0 => h (.inr h0)) z hz)
 
-lemma Scan.someD {P : A × D → ℂ → Prop}
-    (p : Scan (more S dv) (fun b => J b.1) P (fun b => T b.1) (fun b => H b.1)) :
-    Scan S J (fun a z => ∃ u, P (a,u) z) T H := by
+lemma Scan.someD {P : A × ↥E₀ → ℂ → Prop}
+    (p : Scan E₀ (more S (point E₀)) (fun b => J b.1) P (fun b => T b.1) (fun b => H b.1)) :
+    Scan E₀ S J (fun a z => ∃ u, P (a,u) z) T H := by
   obtain ⟨c,t,v,hc,ht,hv,e⟩ := p
   refine ⟨_,_,_,hc.someD,(hc.conj ht).someD,hv.someD,?_⟩
   intro a ha
@@ -632,13 +610,13 @@ lemma Scan.someD {P : A × D → ℂ → Prop}
   · intro h z hz
     exact exists_congr (fun u => (e (a,u) ha).2 (fun hu => h ⟨u,hu⟩) z hz)
 
-theorem View.scan (v : View S P)
+theorem View.scan (v : View E₀ S P)
     (atom : ∀ {B : Type} {R : (B → ℂ) → Prop} (m : B → A),
       (∀ x, S x → Expr R (fun b => x (m b))) →
       ∀ p : B → ℂ[X], PF R p →
-        Scan R (fun b => J (m b)) (fun b z => (p b).eval z = 0)
+        Scan E₀ R (fun b => J (m b)) (fun b z => (p b).eval z = 0)
           (fun b => T (m b)) (fun b => H (m b))) :
-    Scan S J P T H := by
+    Scan E₀ S J P T H := by
   induction v with
   | atom e => exact atom id (fun _ h => Expr.gen h) _ e
   | neg _ ih => exact (ih atom).neg
@@ -657,14 +635,14 @@ variable {A B E : Type} {S : (A → ℂ) → Prop} {R : (B → ℂ) → Prop}
 
 variable {J P : A → ℂ → Prop}
 
-lemma View.pull (v : View S P) (m : B → A)
-    (h : ∀ x, S x → Expr R (fun b => x (m b))) : View R (fun b => P (m b)) := by
+lemma View.pull (v : View E₀ S P) (m : B → A)
+    (h : ∀ x, S x → Expr R (fun b => x (m b))) : View E₀ R (fun b => P (m b)) := by
   induction v generalizing B with
   | atom e => exact .atom (e.pull m h)
   | neg _ ih => exact (ih m h).neg
   | conj _ _ ih jh => exact (ih m h).conj (jh m h)
   | someD _ ih =>
-    refine .someD (ih (B := B × D) (R := more R dv) (fun b => (m b.1,b.2)) ?_)
+    refine .someD (ih (B := B × ↥E₀) (R := more R (point E₀)) (fun b => (m b.1,b.2)) ?_)
     rintro _ (rfl | ⟨f,hf,rfl⟩)
     · exact Expr.snd _ _
     · exact (h _ hf).fst _
@@ -692,8 +670,8 @@ lemma few_roots {p : ℂ[X]} {n : ℕ} (h : p ≠ 0) (d : p.natDegree ≤ n) :
 
 /-- If every cell being queried has at most n points, search it with bounded
 quantifiers. A nonconstant atom cuts it into two strictly smaller cells. -/
-theorem View.cell (n : ℕ) (v : View S P) (ch : Patch S J) :
-    ∃ T, BD S T ∧ ∀ a, Few n (J a) →
+theorem View.cell (n : ℕ) (v : View E₀ S P) (ch : Patch S J) :
+    ∃ T, BD E₀ S T ∧ ∀ a, Few n (J a) →
       (T a ↔ ∃ z, J a z ∧ P a z) := by
   classical
   induction n generalizing A with
@@ -704,7 +682,7 @@ theorem View.cell (n : ℕ) (v : View S P) (ch : Patch S J) :
     rintro ⟨z,hz,_⟩
     exact (not_lt_of_ge ha.2) ((Set.ncard_pos ha.1).mpr ⟨z,hz⟩)
   | succ n ih =>
-    have sc : Scan S J P (fun a => ∃ z, J a z ∧ P a z) (fun a => Few (n+1) (J a)) := by
+    have sc : Scan E₀ S J P (fun a => ∃ z, J a z ∧ P a z) (fun a => Few (n+1) (J a)) := by
       apply v.scan
       intro B R m hm p hp
       have jy := (ch.pull m hm).yes hp
@@ -748,12 +726,12 @@ variable {P Q V : A → ℂ → Prop}
 
 /-- Outside a countable set of exceptions the observed formula has the
 value G. A second test H detects a target witness on an exceptional fibre. -/
-def Survey (S : (A → ℂ) → Prop) (P V : A → ℂ → Prop) : Prop :=
-  ∃ G H : A → Prop, BD S G ∧ BD S H ∧
+def Survey (E₀ : Set ℂ) (S : (A → ℂ) → Prop) (P V : A → ℂ → Prop) : Prop :=
+  ∃ G H : A → Prop, BD E₀ S G ∧ BD E₀ S H ∧
     ∀ a, {z | ¬(P a z ↔ G a)}.Countable ∧ (H a → ∃ z, V a z) ∧
       (∀ z, V a z → ¬ (P a z ↔ G a) → H a)
 
-lemma Survey.neg (p : Survey S P V) : Survey S (fun a z => ¬ P a z) V := by
+lemma Survey.neg (p : Survey E₀ S P V) : Survey E₀ S (fun a z => ¬ P a z) V := by
   obtain ⟨G,H,g,h,e⟩ := p
   refine ⟨_,_,g.neg,h,?_⟩
   intro a
@@ -761,8 +739,8 @@ lemma Survey.neg (p : Survey S P V) : Survey S (fun a z => ¬ P a z) V := by
   exact ⟨small.mono (fun _ u eq => u (not_congr eq)), hit,
     fun z v u => bad z v (fun eq => u (not_congr eq))⟩
 
-lemma Survey.conj (p : Survey S P V) (q : Survey S Q V) :
-    Survey S (fun a z => P a z ∧ Q a z) V := by
+lemma Survey.conj (p : Survey E₀ S P V) (q : Survey E₀ S Q V) :
+    Survey E₀ S (fun a z => P a z ∧ Q a z) V := by
   obtain ⟨G,H,g,h,e⟩ := p
   obtain ⟨I,K,i,k,f⟩ := q
   refine ⟨_,_,g.conj i,h.disj k,?_⟩
@@ -778,19 +756,18 @@ lemma Survey.conj (p : Survey S P V) (q : Survey S Q V) :
   intro z v b
   exact (bad z b).imp (bp z v) (bq z v)
 
-lemma Survey.someD {P : A × D → ℂ → Prop}
-    (p : Survey (more S dv) P (fun b => V b.1)) :
-    Survey S (fun a z => ∃ u, P (a,u) z) V := by
+lemma Survey.someD [Countable ↥E₀] {P : A × ↥E₀ → ℂ → Prop}
+    (p : Survey E₀ (more S (point E₀)) P (fun b => V b.1)) :
+    Survey E₀ S (fun a z => ∃ u, P (a,u) z) V := by
   classical
   obtain ⟨G,H,g,h,e⟩ := p
   refine ⟨_,_,g.someD,h.someD,?_⟩
   intro a
-  let _ : Countable D := (Set.countable_range (fun n : ℕ => (2:ℂ)^n)).to_subtype
   have bad (z : ℂ) (b : ¬ ((∃ u, P (a,u) z) ↔ ∃ u, G (a,u))) :
       ∃ u, ¬ (P (a,u) z ↔ G (a,u)) := by
     by_contra! eq
     exact b (exists_congr eq)
-  have sp : (⋃ u : D, {z | ¬ (P (a,u) z ↔ G (a,u))}).Countable :=
+  have sp : (⋃ u : ↥E₀, {z | ¬ (P (a,u) z ↔ G (a,u))}).Countable :=
     Set.countable_iUnion (fun u => (e (a,u)).1)
   refine ⟨sp.mono (fun z hz => Set.mem_iUnion.mpr (bad z hz)),?_,?_⟩
   · rintro ⟨u,hu⟩
@@ -799,7 +776,7 @@ lemma Survey.someD {P : A × D → ℂ → Prop}
     obtain ⟨u,hu⟩ := bad z b
     exact ⟨u,(e (a,u)).2.2 z v hu⟩
 
-theorem View.survey (p : View S P) (v : View S V) : Survey S P V := by
+theorem View.survey [Countable ↥E₀] (p : View E₀ S P) (v : View E₀ S V) : Survey E₀ S P V := by
   classical
   induction p with
   | @atom A S q hq =>
@@ -830,7 +807,7 @@ theorem View.survey (p : View S P) (v : View S V) : Survey S P V := by
     apply Survey.someD
     exact ih (v.pull Prod.fst (fun x hx => Expr.gen (.inr ⟨x,hx,rfl⟩)))
 
-theorem View.project (p : View S P) : BD S (fun a => ∃ z, P a z) := by
+theorem View.project [Countable ↥E₀] (p : View E₀ S P) : BD E₀ S (fun a => ∃ z, P a z) := by
   classical
   obtain ⟨G,H,g,h,e⟩ := p.survey p
   apply (g.disj h).congr
@@ -849,8 +826,8 @@ theorem View.project (p : View S P) : BD S (fun a => ∃ z, P a z) := by
     · exact .inl ga
     · exact .inr (bad z hz (fun eq => ga (eq.mp hz)))
 
-lemma BD.someC {P : A × ℂ → Prop} (p : BD (more S id) P) :
-    BD S (fun a => ∃ z : ℂ, P (a,z)) :=
+lemma BD.someC [Countable ↥E₀] {P : A × ℂ → Prop} (p : BD E₀ (more S id) P) :
+    BD E₀ S (fun a => ∃ z : ℂ, P (a,z)) :=
   p.distinguish.project
 
 end
@@ -862,20 +839,20 @@ variable {A B E : Type} {S : (A → ℂ) → Prop} {R : (B → ℂ) → Prop}
 variable {ι : Type} {n : ℕ}
 
 lemma BD.eq {f g : A → ℂ} (hf : Expr S f) (hg : Expr S g) :
-    BD S (fun a => f a = g a) :=
+    BD E₀ S (fun a => f a = g a) :=
   (BD.atom (hf.sub hg)).congr fun _ => sub_eq_zero
 
-lemma BD.imp {P Q : A → Prop} (p : BD S P) (q : BD S Q) :
-    BD S (fun a => P a → Q a) :=
+lemma BD.imp {P Q : A → Prop} (p : BD E₀ S P) (q : BD E₀ S Q) :
+    BD E₀ S (fun a => P a → Q a) :=
   (p.neg.disj q).congr fun _ => by tauto
 
-lemma BD.allC {P : A × ℂ → Prop} (p : BD (more S id) P) :
-    BD S (fun a => ∀ z, P (a,z)) :=
+lemma BD.allC [Countable ↥E₀] {P : A × ℂ → Prop} (p : BD E₀ (more S id) P) :
+    BD E₀ S (fun a => ∀ z, P (a,z)) :=
   p.neg.someC.neg.congr fun _ => by simp
 
-lemma BD.isPower {f : A → ℂ} (hf : Expr S f) :
-    BD S (fun a => f a ∈ powersOfTwo) := by
-  apply (BD.eq (hf.fst dv) (Expr.snd S dv)).someD.congr
+lemma BD.membership {f : A → ℂ} (hf : Expr S f) :
+    BD E₀ S (fun a => f a ∈ E₀) := by
+  apply (BD.eq (hf.fst (point E₀)) (Expr.snd S (point E₀))).someD.congr
   intro a
   constructor
   · rintro ⟨u,e⟩
@@ -884,42 +861,42 @@ lemma BD.isPower {f : A → ℂ} (hf : Expr S f) :
   · intro h
     exact ⟨⟨f a,h⟩,rfl⟩
 
-lemma ambientTerm (t : expandedLanguage.Term ι) (v : A → ι → ℂ)
+lemma ambientTerm (E₀ : Set ℂ) (t : expandedLanguage.Term ι) (v : A → ι → ℂ)
     (hv : ∀ i, Expr S (fun a => v a i)) :
-    Expr S (fun a => t.realize (v a)) := by
+    Expr S (fun a => @Language.Term.realize expandedLanguage ℂ (ambientModel E₀) _ (v a) t) := by
   cases t with
   | var i => exact hv i
   | func f _ => exact nomatch f
 
 lemma ambientRel (r : ExpandedRelation n) (v : A → Fin n → ℂ)
     (h : ∀ i, Expr S (fun a => v a i)) :
-    BD S (fun a => FirstOrder.Language.Structure.RelMap (L := expandedLanguage) r (v a)) := by
+    BD E₀ S (fun a => @Language.Structure.RelMap expandedLanguage ℂ (ambientModel E₀) _ r (v a)) := by
   cases r with
-  | powers => exact BD.isPower (h 0)
+  | powers => exact BD.membership (h 0)
   | arithmetic r =>
     cases r with
     | add => exact BD.eq ((h 0).add (h 1)) (h 2)
     | mul => exact BD.eq ((h 0).mul (h 1)) (h 2)
 
-lemma termsOnSum (t : expandedLanguage.Term (ι ⊕ Fin n))
+lemma termsOnSum (E₀ : Set ℂ) (t : expandedLanguage.Term (ι ⊕ Fin n))
     {v : A → ι → ℂ} {w : A → Fin n → ℂ}
     (hv : ∀ i, Expr S (fun a => v a i)) (hw : ∀ j, Expr S (fun a => w a j)) :
-    Expr S (fun a => t.realize (Sum.elim (v a) (w a))) := by
-  apply ambientTerm
+    Expr S (fun a => @Language.Term.realize expandedLanguage ℂ (ambientModel E₀) _ (Sum.elim (v a) (w a)) t) := by
+  apply ambientTerm E₀
   rintro (i|j)
   · exact hv i
   · exact hw j
 
-theorem ambient (φ : expandedLanguage.BoundedFormula ι n)
+theorem ambient [Countable ↥E₀] (φ : expandedLanguage.BoundedFormula ι n)
     (v : A → ι → ℂ) (w : A → Fin n → ℂ)
     (hv : ∀ i, Expr S (fun a => v a i)) (hw : ∀ j, Expr S (fun a => w a j)) :
-    BD S (fun a => φ.Realize (v a) (w a)) := by
+    BD E₀ S (fun a => @Language.BoundedFormula.Realize expandedLanguage ℂ (ambientModel E₀) _ _ φ (v a) (w a)) := by
   induction φ generalizing A with
   | falsum => exact BD.fls
-  | equal t u => exact BD.eq (termsOnSum t hv hw) (termsOnSum u hv hw)
+  | equal t u => exact BD.eq (termsOnSum E₀ t hv hw) (termsOnSum E₀ u hv hw)
   | rel r ts =>
-    exact ambientRel r (fun a i => (ts i).realize (Sum.elim (v a) (w a)))
-      (fun i => termsOnSum (ts i) hv hw)
+    exact ambientRel r (fun a i => @Language.Term.realize expandedLanguage ℂ (ambientModel E₀) _ (Sum.elim (v a) (w a)) (ts i))
+      (fun i => termsOnSum E₀ (ts i) hv hw)
   | imp _ _ ih jh => exact (ih v w hv hw).imp (jh v w hv hw)
   | @all k θ ih =>
     refine BD.allC (ih (S := more S id) (fun a => v a.1)
@@ -931,12 +908,29 @@ theorem ambient (φ : expandedLanguage.BoundedFormula ι n)
     · simp only [Fin.snoc_castSucc]
       exact (hw i).fst id
 
+/-- In the graph language every formula over a countable predicate has bounded semantics. -/
+theorem bounded (E₀ : Set ℂ) (h : E₀.Countable) (φ : expandedLanguage.Formula ι) :
+    BD E₀ (fun f => ∃ i, f = (fun v : ι → ℂ => v i))
+      (fun v => @Language.Formula.Realize expandedLanguage ℂ (ambientModel E₀) ι φ v) :=
+  letI : Countable ↥E₀ := h.to_subtype
+  (ambient (E₀ := E₀) (S := fun f => ∃ i, f = (fun v : ι → ℂ => v i))
+      φ id (fun _ => default) (fun i => Expr.gen ⟨i,rfl⟩) (fun j => Fin.elim0 j)).congr
+    (fun v => iff_of_eq (congrArg
+      (fun w => @Language.BoundedFormula.Realize expandedLanguage ℂ (ambientModel E₀) _ _ φ v w)
+      (Subsingleton.elim _ _)))
+
+abbrev D := ↥powersOfTwo
+
+def dv (u : D) : ℂ := u.val
+
+instance : Countable D := (Set.countable_range (fun n : ℕ => (2:ℂ)^n)).to_subtype
+
 def coords (ι : Type) : ((ι → D) → ℂ) → Prop :=
   fun f => ∃ i, f = (fun v => dv (v i))
 
 theorem traceBounded (φ : expandedLanguage.Formula ι) :
-    BD (coords ι) (fun v => φ.Realize (fun i => dv (v i))) :=
-  (ambient (S := coords ι) φ (fun v i => dv (v i)) (fun _ => default)
+    BD powersOfTwo (coords ι) (fun v => φ.Realize (fun i => dv (v i))) :=
+  (ambient (E₀ := powersOfTwo) (S := coords ι) φ (fun v i => dv (v i)) (fun _ => default)
     (fun i => Expr.gen ⟨i,rfl⟩) (fun j => Fin.elim0 j)).congr (fun v => by
       unfold FirstOrder.Language.Formula.Realize
       rw [iff_eq_eq]
@@ -1301,7 +1295,7 @@ lemma Expr.interpret {x : A → ℂ} (p : Expr S x) (m : (ι → D) → A)
   | neg _ ih => exact ih.neg
   | mul _ _ ih jh => exact ih.mul jh
 
-lemma BD.interpret {P : A → Prop} (p : BD S P) (m : (ι → D) → A)
+lemma BD.interpret {P : A → Prop} (p : BD powersOfTwo S P) (m : (ι → D) → A)
     (h : ∀ f, S f → Diff (fun v => f (m v))) : Ar (fun v => P (m v)) := by
   induction p generalizing ι with
   | atom he => exact (he.interpret m h).isZero
