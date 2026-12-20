@@ -1,0 +1,19 @@
+Parameter-free traces on finitely generated multiplicative monoids
+Lean sources of repository release v1.1.0
+
+Copyright 2026 Chen Yanxi for the new material.
+The files in this snapshot are distributed under the Apache License,
+Version 2.0. The separately linked manuscript is outside this snapshot.
+
+This snapshot adapts code from Left to Solve.
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+See lean/UPSTREAM-NOTICE.txt for the original distribution notice.
+The graph definitions are based on the statement by deepqntm.
+The parameter-free proof adapts the contribution by yxchen-leo.
+The new modules generalize boundedness, eliminate complex parameters
+and formalize the exponent maps and two-power equation.
+https://github.com/lefttosolve2/open-math-agents/pull/187424
+https://github.com/lefttosolve2/open-math-agents/pull/303536
+
+Full source and development history
+https://github.com/yxchen-leo/powers-of-two-traces/tree/4124208a1538022c212820c50dfaa28692ac31c3

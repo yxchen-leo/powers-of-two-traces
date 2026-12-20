@@ -1,0 +1,115 @@
+{
+  "modules": [
+    {
+      "module": "Challenge",
+      "imports": [
+        "Mathlib.ModelTheory.Semantics",
+        "Mathlib.Basic.Complex.Basic",
+        "Mathlib.Data.Set.Card",
+        "Mathlib.Data.Nat.Factorial.Basic",
+        "Mathlib.Data.ZMod.Units",
+        "Mathlib.GroupTheory.Index",
+        "Mathlib.Algebra.Order.Field.Basic"
+      ]
+    },
+    {
+      "module": "PowersSpec",
+      "imports": [
+        "Mathlib.ModelTheory.Semantics",
+        "Mathlib.Basic.Complex.Basic",
+        "Mathlib.Data.Set.Card",
+        "Mathlib.Data.Nat.Factorial.Basic",
+        "Mathlib.Data.ZMod.Units",
+        "Mathlib.GroupTheory.Index",
+        "Mathlib.Algebra.Order.Field.Basic"
+      ]
+    },
+    {
+      "module": "DyadicTrace",
+      "imports": [
+        "PowersSpec",
+        "Mathlib.Analysis.Complex.Polynomial.Basic",
+        "Mathlib.Analysis.Complex.Cardinality",
+        "Mathlib.Data.Set.Card",
+        "Mathlib.ModelTheory.Definability",
+        "Mathlib.Tactic.Push",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.ByContra",
+        "Mathlib.Tactic.Contrapose",
+        "Mathlib.Tactic.Tauto",
+        "Mathlib.Tactic.Choose",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Combinatorics.Colex"
+      ]
+    },
+    {
+      "module": "ExponentExamples",
+      "imports": [
+        "PowersSpec"
+      ]
+    },
+    {
+      "module": "ComplexParameters",
+      "imports": [
+        "DyadicTrace",
+        "Mathlib.LinearAlgebra.Dual.Lemmas"
+      ]
+    },
+    {
+      "module": "PowersOfTwo",
+      "imports": [
+        "ComplexParameters",
+        "ExponentExamples"
+      ]
+    },
+    {
+      "module": "Solution",
+      "imports": [
+        "PowersOfTwo"
+      ]
+    },
+    {
+      "module": "Audit",
+      "imports": [
+        "Solution"
+      ]
+    }
+  ],
+  "additional_theorems": [
+    "OMA.disproof",
+    "DyadicTrace.internalize",
+    "DyadicTrace.with_parameters",
+    "DyadicTrace.bounded",
+    "DyadicTrace.ambient",
+    "DyadicTrace.projectRoots",
+    "DyadicTrace.View.cell",
+    "DyadicTrace.View.survey",
+    "DyadicTrace.View.project",
+    "DyadicTrace.traceBounded",
+    "DyadicTrace.normalize",
+    "DyadicTrace.totalEq",
+    "DyadicTrace.Diff.isZero",
+    "DyadicTrace.Combination.isZero",
+    "DyadicTrace.Combination.finiteSupport",
+    "DyadicTrace.Combination.cleared",
+    "DyadicTrace.Combination.component",
+    "DyadicTrace.Expr.parameters",
+    "DyadicTrace.BD.parameters",
+    "ExponentPlane.project_iff",
+    "ExponentPlane.liftScalar",
+    "ExponentPlane.noLift",
+    "ExponentPlane.left_inverse",
+    "ExponentPlane.right_inverse",
+    "ExponentPlane.beta_positive",
+    "ExponentPlane.quotientSymmetry",
+    "ExponentPlane.scale_projects",
+    "ExponentPlane.scale_injective",
+    "ExponentPlane.nonzero",
+    "ExponentPlane.scale_image",
+    "ExponentPlane.scale_index",
+    "ExponentPlane.approximants",
+    "ExponentPlane.twoPowers"
+  ]
+}
