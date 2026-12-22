@@ -8,8 +8,7 @@
     "PowersOfTwoClaim.quotientMonoid",
     "PowersOfTwoClaim.quotientAction",
     "PowersOfTwoClaim.obstruction",
-    "PowersOfTwoClaim.finiteLifts",
-    "PowersOfTwoClaim.unitEquation"
+    "PowersOfTwoClaim.finiteLifts"
   ],
   "definition_names": [],
   "permitted_axioms": [

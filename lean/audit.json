@@ -78,6 +78,7 @@
     }
   ],
   "additional_theorems": [
+    "PowersOfTwoClaim.unitEquation",
     "OMA.disproof",
     "DyadicTrace.internalize",
     "DyadicTrace.with_parameters",

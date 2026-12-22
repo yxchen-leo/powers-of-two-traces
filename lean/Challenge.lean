@@ -179,10 +179,4 @@ theorem finiteLifts (n : ℕ) :
       ∀ v, (∃ u, scale k u = v) ↔ (k : ℤ) ∣ v.2 := by
   sorry
 
-/-- Two powers with integer exponents sum to one only in the dyadic case. -/
-theorem unitEquation {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {x : K} (hx : 2 ≤ x) (a b : ℤ) :
-    x ^ a + x ^ b = 1 ↔ x = 2 ∧ a = -1 ∧ b = -1 := by
-  sorry
-
 end PowersOfTwoClaim
