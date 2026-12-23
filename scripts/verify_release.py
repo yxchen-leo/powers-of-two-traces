@@ -17,6 +17,15 @@ def need(condition: bool, detail: str) -> None:
         raise SystemExit(detail)
 
 
+def verify_archive(path: Path) -> None:
+    """Compare the newly generated archive with the recorded distribution."""
+    entry = json.loads((ROOT / MANIFEST).read_text("utf-8"))["archive"]
+    need(path.name == entry["name"] and path.is_file(), "Missing source archive")
+    need(hashlib.sha256(path.read_bytes()).hexdigest() == entry["sha256"],
+         "Source archive differs from the verification manifest")
+    print("PASS source archive matches the recorded SHA-256")
+
+
 def verify() -> None:
     rows = (ROOT / SUMS).read_text("utf-8").splitlines()
     inventory = {}

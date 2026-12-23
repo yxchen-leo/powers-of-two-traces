@@ -1,5 +1,11 @@
 # Version history
 
+## v1.2.0 · 24 December 2026
+
+- Add Section 8 on countable monoids, finite ratios, sequence and parameter tests, and Laurent examples with arbitrary boundary subgroups.
+- Compare 29 statements and audit 271 additional declarations. Express positivity in the boundary monoid directly by the two addition lemmas, keeping the independently compiled definitions aligned.
+- Give the arithmetic input to the finite-unit argument explicitly. Section 9 records the scope of the formal proofs.
+
 ## v1.1.0 · 20 December 2026
 
 * Prove boundedness for every countable complex predicate in the graph language and extend Theorem 2.2 to arbitrary finite tuples of complex parameters. Derive the original existence disproof with no parameters as a separate comparison.

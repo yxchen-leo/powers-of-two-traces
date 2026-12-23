@@ -7,6 +7,13 @@ public import Mathlib.Data.Nat.Factorial.Basic
 public import Mathlib.Data.ZMod.Units
 public import Mathlib.GroupTheory.Index
 public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.Algebra.Field.Subfield.Basic
+public import Mathlib.Algebra.Group.Submonoid.Basic
+public import Mathlib.GroupTheory.Finiteness
+public import Mathlib.Order.Filter.FilterProduct
+public import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+public import Mathlib.RingTheory.Algebraic.Basic
 
 @[expose] public section
 /-!
@@ -129,6 +136,188 @@ def scaleHom (k : ℕ) : (ℤ × ℤ) →+ (ℤ × ℤ) where
 
 end ExponentPlane
 
+/-! # General multiplicative monoids
+
+The internal language has two ternary relation symbols. Complex parameters
+are allowed only in the ambient formula in Parameters. The finite-ratio
+and Mann properties are explicit hypotheses, with no axioms added.
+-/
+
+noncomputable section
+namespace MonoidTrace
+open FirstOrder FirstOrder.Language OMA.S_mo_484017 Filter
+set_option autoImplicit false
+variable {ι κ K : Type} [Field K] {D : Submonoid ℂ}
+
+/-- Parameter-free definability for an arbitrary first-order language. -/
+def Defined (L : Language.{0,0}) {M : Type} [L.Structure M]
+    (P : (ι → M) → Prop) : Prop :=
+  ∃ φ : L.Formula ι, ∀ v, φ.Realize v ↔ P v
+
+/-- Both graphs are restricted to triples of elements of the monoid. -/
+instance graphModel (D : Submonoid ℂ) : arithmeticLanguage.Structure D where
+  funMap f := nomatch f
+  RelMap r v := arithmeticGraph r fun i => (v i : ℂ)
+
+/-- The trace property of the manuscript, including arity zero. -/
+def Conservative (D : Submonoid ℂ) : Prop :=
+  ∀ (n : ℕ) (φ : expandedLanguage.Formula (Fin n)),
+    ∃ ψ : arithmeticLanguage.Formula (Fin n), ∀ v : Fin n → D,
+      @Formula.Realize expandedLanguage ℂ (ambientModel D) _ φ (fun i => (v i : ℂ)) ↔
+        ψ.Realize v
+
+/-- A test using only equality of two finite sums. The variables need not
+be distinct. The sums are taken in the field and may leave D. -/
+def Sums (D : Submonoid ℂ) : Prop :=
+  ∀ (ι κ : Type) [Fintype ι] [Fintype κ],
+    Defined arithmeticLanguage (fun v : ι ⊕ κ → D =>
+      (∑ i : ι, (v (.inl i) : ℂ)) = ∑ j : κ, (v (.inr j) : ℂ))
+
+def embed (A : Set K) (a : A) : Subfield.closure A :=
+  ⟨a,Subfield.subset_closure a.property⟩
+
+/-- The smallest subfield of the complex numbers containing the monoid. -/
+def generated (D : Submonoid ℂ) : Subfield ℂ := Subfield.closure (D : Set ℂ)
+
+def includeD (D : Submonoid ℂ) (u : D) : generated D :=
+  ⟨u,Subfield.subset_closure u.property⟩
+
+/-- Agreement with the given graph automorphism on all monoid elements. -/
+def Extends (e : D ≃[arithmeticLanguage] D) (F : generated D ≃+* generated D) : Prop :=
+  ∀ x : D, F (includeD D x) = includeD D (e x)
+
+def balance (s : Finset ι) (c : ι → Bool) (v : ι → D) : ℂ :=
+  ∑ i ∈ s, if c i then (v i : ℂ) else -(v i : ℂ)
+
+def minimal (s : Finset ι) (c : ι → Bool) (v : ι → D) : Prop :=
+  balance s c v = 0 ∧ ∀ t : Finset ι, t ⊂ s → t.Nonempty → balance t c v ≠ 0
+
+def proportional (s : Finset ι) (u v : ι → D) : Prop :=
+  ∀ i : ↥s, ∀ j : ↥s, u i * v j = u j * v i
+
+/-- A concrete instance of the finiteness input in the paper. Only coefficients
+of sign plus or minus one are needed. Normalizing uses one selected coordinate. -/
+def FiniteRatios (D : Submonoid ℂ) : Prop :=
+  ∀ (ι : Type) [Finite ι] (s : Finset ι) (c : ι → Bool) (j : ↥s),
+    (Set.range (fun v : {x : ι → D // minimal s c x} =>
+      fun i : ↥s => (v.val i : ℂ) / (v.val j : ℂ))).Finite
+
+def AutomorphismsExtend (D : Submonoid ℂ) : Prop :=
+  ∀ e : D ≃[arithmeticLanguage] D, ∃ F : generated D ≃+* generated D, Extends e F
+
+def MinimalCover (D : Submonoid ℂ) : Prop :=
+  ∀ (ι : Type) [Finite ι] (s : Finset ι) (c : ι → Bool), s.Nonempty →
+    ∃ R : (ι → D) → Prop, Defined arithmeticLanguage R ∧
+      (∀ x, minimal s c x → R x) ∧ (∀ x, R x → balance s c x = 0)
+
+def SameAlong (L : Language.{0,0}) {M : Type} [L.Structure M] (u : Ultrafilter κ)
+    (x y : κ → ι → M) : Prop :=
+  ∀ φ : L.Formula ι, ∀ᶠ k in (u : Filter κ), φ.Realize (x k) ↔ φ.Realize (y k)
+
+/-- The ambient ultrapower field. -/
+abbrev Ultra (u : Ultrafilter κ) := Germ (u : Filter κ) ℂ
+
+def coord (u : Ultrafilter κ) (x : κ → ι → D) (i : ι) : Ultra u :=
+  (fun k => (x k i:ℂ) : κ → ℂ)
+
+def tupleField (u : Ultrafilter κ) (x : κ → ι → D) : Subfield (Ultra u) :=
+  Subfield.closure (Set.range (coord u x))
+
+def generator (u : Ultrafilter κ) (x : κ → ι → D) (i : ι) : tupleField u x :=
+  embed _ ⟨coord u x i,i,rfl⟩
+
+def UltraCriterion (D : Submonoid ℂ) : Prop :=
+  ∀ (ι : Type) [Finite ι] (J : Type) (u : Ultrafilter J) (x y : J → ι → D),
+    SameAlong arithmeticLanguage u x y →
+      ∃! F : tupleField u x ≃+* tupleField u y, ∀ i, F (generator u x i) = generator u y i
+
+def SequenceTest (D : Submonoid ℂ) (u : Ultrafilter ℕ) : Prop :=
+  ∀ (ι : Type) [Finite ι] (x y : ℕ → ι → D), SameAlong arithmeticLanguage u x y →
+    ∃! F : tupleField u x ≃+* tupleField u y, ∀ i, F (generator u x i) = generator u y i
+
+def Pointwise (D : Submonoid ℂ) : Prop :=
+  ∀ a : D, Defined arithmeticLanguage (fun v : Unit → D => a = v ())
+
+def Parameters (D : Submonoid ℂ) : Prop :=
+  ∀ (ι κ : Type) (φ : expandedLanguage.Formula (ι ⊕ κ)) (z : κ → ℂ),
+    Defined arithmeticLanguage (fun v : ι → D =>
+      @Formula.Realize expandedLanguage ℂ (ambientModel D) _ φ
+        (Sum.elim (fun i => (v i : ℂ)) z))
+
+def Rigid (D : Submonoid ℂ) : Prop :=
+  ∀ (e : D ≃[arithmeticLanguage] D) (x : D), e x = x
+
+def fractions (D : Submonoid ℂ) : Set ℂ :=
+  {z | ∃ a b : D, z = (a:ℂ) / (b:ℂ)}
+
+def nondegenerate (D : Submonoid ℂ) (s : Finset ι) (a x : ι → ℂ) : Prop :=
+  (∀ i ∈ s, x i ∈ fractions D) ∧
+  (∑ i ∈ s, a i * x i) = 1 ∧
+  ∀ t : Finset ι, t ⊆ s → t.Nonempty → (∑ i ∈ t, a i * x i) ≠ 0
+
+/-- The conclusion used from the unit equation theorem. Only coordinates
+on the finite support count toward distinct solutions. -/
+def Mann (D : Submonoid ℂ) : Prop :=
+  ∀ (ι : Type) (s : Finset ι) (a : ι → ℂ), (∀ i ∈ s, a i ≠ 0) →
+    (Set.range (fun v : {x : ι → ℂ // nondegenerate D s a x} => fun i : ↥s => v.val i)).Finite
+
+def normalize (s : Finset ι) (j : ↥s) (v : ι → D) : ↥s → ℂ :=
+  fun i => (v i : ℂ) / (v j : ℂ)
+
+def Invariant (s : Finset ι) (P : (ι → D) → Prop) : Prop :=
+  ∀ v w, proportional s v w → (P v ↔ P w)
+
+def ProjectiveType (s : Finset ι) (x y : ι → D) : Prop :=
+  ∀ P : (ι → D) → Prop, Defined arithmeticLanguage P → Invariant s P → (P x ↔ P y)
+
+def AlgebraicClass (s : Finset ι) (j : ↥s) (x : ι → D) : Prop :=
+  ∃ P : (ι → D) → Prop, Defined arithmeticLanguage P ∧ Invariant s P ∧ P x ∧
+    (Set.range (fun v : {v : ι → D // P v} => normalize s j v.val)).Finite
+
+def AlgebraicRelations (D : Submonoid ℂ) : Prop :=
+  ∀ (ι : Type) [Finite ι] (s : Finset ι) (j : ↥s) (c : ι → Bool) (x : ι → D),
+    minimal s c x → AlgebraicClass s j x
+
+def ratioField (s : Finset ι) (j : ↥s) (v : ι → D) :=
+  Subfield.closure (Set.range (normalize s j v))
+
+def normalized (s : Finset ι) (j : ↥s) (v : ι → D) (i : ↥s) : ratioField s j v :=
+  embed _ ⟨normalize s j v i,i,rfl⟩
+
+def Matched (s : Finset ι) (j : ↥s) (x y : ι → D) : Prop :=
+  ∃! F : ratioField s j x ≃+* ratioField s j y,
+    ∀ i, F (normalized s j x i) = normalized s j y i
+
+def AlgebraicMatches (D : Submonoid ℂ) : Prop :=
+  ∀ (ι : Type) [Finite ι] (s : Finset ι) (j : ↥s) (x y : ι → D),
+    AlgebraicClass s j x → ProjectiveType s x y → Matched s j x y
+
+/-- Distinct elements are used at most once in each sum. -/
+def Dissociated (D : Submonoid ℂ) : Prop :=
+  Function.Injective (fun s : Finset D => ∑ z ∈ s, (z:ℂ))
+
+def dyadicGroup : Set ℂ := Set.range (fun i : ℤ => (2:ℂ)^i)
+
+/-- All integer exponents are allowed in the surrounding group. -/
+def dyadicLaurent (t : ℂ) : Set ℂ :=
+  Set.range (fun p : ℤ × ℤ => (2:ℂ) ^ p.1 * t ^ p.2)
+
+def boundaryMonoid (t : ℂ) (H : AddSubgroup ℤ) (ht : t ≠ 0) : Submonoid ℂ where
+  carrier := {x | ∃ m : ℕ, ∃ i : ℤ, (0 < m ∨ i ∈ H) ∧ x = (2:ℂ)^m * t^i}
+  one_mem' := ⟨0,0,.inr H.zero_mem,by simp⟩
+  mul_mem' := by
+    rintro _ _ ⟨m,i,h,rfl⟩ ⟨n,j,q,rfl⟩
+    refine ⟨m+n,i+j,?_,?_⟩
+    · rcases h with a|a
+      · exact .inl (Nat.add_pos_left a n)
+      rcases q with b|b
+      · exact .inl (Nat.add_pos_right m b)
+      exact .inr (H.add_mem a b)
+    · rw [pow_add,zpow_add₀ ht,mul_mul_mul_comm]
+
+end MonoidTrace
+end
+
 /- Specification only. Solution does not import this file. -/
 namespace PowersOfTwoClaim
 open OMA.S_mo_484017 FirstOrder
@@ -186,3 +375,105 @@ theorem unitEquation {K : Type} [Field K] [LinearOrder K] [IsStrictOrderedRing K
   sorry
 
 end PowersOfTwoClaim
+
+noncomputable section
+namespace MonoidTrace
+open FirstOrder FirstOrder.Language OMA.S_mo_484017 Filter
+set_option autoImplicit false
+variable {ι κ K : Type} [Field K] {D : Submonoid ℂ}
+
+theorem trace_iff_sums (D : Submonoid ℂ) (hc : (D : Set ℂ).Countable) :
+    Conservative D ↔ Sums D := by
+  sorry
+
+theorem extends_uniquely (D : Submonoid ℂ) (h : Conservative D)
+    (e : D ≃[arithmeticLanguage] D) : ∃! F : generated D ≃+* generated D, Extends e F := by
+  sorry
+
+theorem generators_orbit (D : Submonoid ℂ) (hz : (0:ℂ) ∉ D) (fg : Monoid.FG D)
+    (hu : Finite (↥D)ˣ) [Finite ι] (x : ι → D) :
+    Defined arithmeticLanguage (fun v : ι → D =>
+      ∃ e : D ≃[arithmeticLanguage] D, ∀ i, e (x i) = v i) := by
+  sorry
+
+theorem trace_iff_minimal_cover (D : Submonoid ℂ) (hc : (D : Set ℂ).Countable) :
+    Conservative D ↔ MinimalCover D := by
+  sorry
+
+theorem finite_unit_criterion (D : Submonoid ℂ) (hz : (0:ℂ) ∉ D)
+    (fg : Monoid.FG D) (hu : Finite (↥D)ˣ) (hr : FiniteRatios D) :
+    Conservative D ↔ AutomorphismsExtend D := by
+  sorry
+
+theorem finite_criterion (D : Submonoid ℂ) (hz : (0:ℂ) ∉ D) [Finite D] :
+    Conservative D ↔ AutomorphismsExtend D := by
+  sorry
+
+theorem trace_iff_ultra (D : Submonoid ℂ) (hc : (D : Set ℂ).Countable) :
+    Conservative D ↔ UltraCriterion D := by
+  sorry
+
+theorem trace_iff_sequences (D : Submonoid ℂ) (hc : (D : Set ℂ).Countable)
+    (u : Ultrafilter ℕ) (hu : (u : Filter ℕ) ≤ atTop) :
+    Conservative D ↔ SequenceTest D u := by
+  sorry
+
+theorem parameters_iff (D : Submonoid ℂ) (hc : (D : Set ℂ).Countable) :
+    Parameters D ↔ Conservative D ∧ Pointwise D := by
+  sorry
+
+theorem rigid_iff_pointwise (D : Submonoid ℂ) (hz : (0:ℂ) ∉ D)
+    (fg : Monoid.FG D) (hu : Finite (↥D)ˣ) : Rigid D ↔ Pointwise D := by
+  sorry
+
+theorem parameters_iff_rigid (D : Submonoid ℂ) (hz : (0:ℂ) ∉ D)
+    (fg : Monoid.FG D) (hu : Finite (↥D)ˣ) (hr : FiniteRatios D) :
+    Parameters D ↔ Rigid D := by
+  sorry
+
+theorem parameters_iff_pointwise (D : Submonoid ℂ) (hz : (0:ℂ) ∉ D)
+    (hc : (D : Set ℂ).Countable) (hr : FiniteRatios D) :
+    Parameters D ↔ Pointwise D := by
+  sorry
+
+theorem mann_finite_units (D : Submonoid ℂ) (hz : (0:ℂ) ∉ D)
+    (fg : Monoid.FG D) (hu : Finite (↥D)ˣ) (hm : Mann D) :
+    (Conservative D ↔ AutomorphismsExtend D) ∧ (Parameters D ↔ Rigid D) := by
+  sorry
+
+theorem Mann.finite_ratios (h : Mann D) (hz : (0:ℂ) ∉ D) : FiniteRatios D := by
+  sorry
+
+theorem projective_criterion (D : Submonoid ℂ) (hz : (0:ℂ) ∉ D)
+    (hc : (D : Set ℂ).Countable) (hr : FiniteRatios D) :
+    Conservative D ↔ AlgebraicRelations D ∧ AlgebraicMatches D := by
+  sorry
+
+theorem mann_criterion (D : Submonoid ℂ) (hz : (0:ℂ) ∉ D)
+    (hc : (D : Set ℂ).Countable) (hm : Mann D) :
+    Conservative D ↔ AlgebraicRelations D ∧ AlgebraicMatches D := by
+  sorry
+
+theorem binary_criterion (D : Submonoid ℂ) (hc : (D : Set ℂ).Countable)
+    (two : (2:ℂ) ∈ D) (hd : Dissociated D) : Conservative D := by
+  sorry
+
+theorem independent_directions (D : Submonoid ℂ) (hc : (D : Set ℂ).Countable)
+    (two : (2:ℂ) ∈ D) {b : ι → ℂ} (hb : LinearIndependent ℚ b)
+    (h : ∀ x : D, ∃ i : ι, ∃ n : ℤ, (x : ℂ) = 2 ^ n * b i) : Conservative D := by
+  sorry
+
+theorem dyadic_all (D : Submonoid ℂ) (two : (2:ℂ) ∈ D)
+    (h : (D : Set ℂ) ⊆ dyadicGroup) : Parameters D := by
+  sorry
+
+theorem laurent_submonoid (D : Submonoid ℂ) {t : ℂ} (ht : Transcendental ℚ t)
+    (two : (2:ℂ) ∈ D) (h : (D : Set ℂ) ⊆ dyadicLaurent t) : Conservative D := by
+  sorry
+
+theorem boundary_separation {t : ℂ} (ht : Transcendental ℚ t) (H : AddSubgroup ℤ) :
+    Conservative (boundaryMonoid t H ht.ne_zero) ∧ ¬Parameters (boundaryMonoid t H ht.ne_zero) := by
+  sorry
+
+end MonoidTrace
+end

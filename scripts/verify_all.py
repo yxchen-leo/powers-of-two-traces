@@ -25,6 +25,7 @@ def main() -> None:
         verify_release.verify()
         check_computations.verify()
         package_arxiv.package(package_arxiv.DEFAULT, False, opts.engine, opts.cached)
+        verify_release.verify_archive(package_arxiv.DEFAULT)
         print("PASS quick checks. Lean and TeX compilers were not run.")
         return
     if opts.paper_only and opts.lake_comparator:
@@ -36,6 +37,8 @@ def main() -> None:
                       opts.engine, opts.cached)
     check_computations.verify()
     package_arxiv.package(package_arxiv.DEFAULT, True, opts.engine, opts.cached)
+    if not opts.worktree:
+        verify_release.verify_archive(package_arxiv.DEFAULT)
     if not opts.paper_only:
         check_lean.verify(opts)
     print("PASS manuscript and computations" if opts.paper_only else "PASS all checks")

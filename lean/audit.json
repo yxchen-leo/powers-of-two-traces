@@ -9,7 +9,14 @@
         "Mathlib.Data.Nat.Factorial.Basic",
         "Mathlib.Data.ZMod.Units",
         "Mathlib.GroupTheory.Index",
-        "Mathlib.Algebra.Order.Field.Basic"
+        "Mathlib.Algebra.Order.Field.Basic",
+        "Mathlib.Analysis.Complex.Polynomial.Basic",
+        "Mathlib.Algebra.Field.Subfield.Basic",
+        "Mathlib.Algebra.Group.Submonoid.Basic",
+        "Mathlib.GroupTheory.Finiteness",
+        "Mathlib.Order.Filter.FilterProduct",
+        "Mathlib.LinearAlgebra.LinearIndependent.Lemmas",
+        "Mathlib.RingTheory.Algebraic.Basic"
       ]
     },
     {
@@ -21,7 +28,42 @@
         "Mathlib.Data.Nat.Factorial.Basic",
         "Mathlib.Data.ZMod.Units",
         "Mathlib.GroupTheory.Index",
-        "Mathlib.Algebra.Order.Field.Basic"
+        "Mathlib.Algebra.Order.Field.Basic",
+        "Mathlib.Analysis.Complex.Polynomial.Basic",
+        "Mathlib.Algebra.Field.Subfield.Basic",
+        "Mathlib.Algebra.Group.Submonoid.Basic",
+        "Mathlib.GroupTheory.Finiteness",
+        "Mathlib.Order.Filter.FilterProduct",
+        "Mathlib.LinearAlgebra.LinearIndependent.Lemmas",
+        "Mathlib.RingTheory.Algebraic.Basic"
+      ]
+    },
+    {
+      "module": "TraceGraphs",
+      "imports": [
+        "PowersSpec",
+        "Mathlib.Algebra.Group.Submonoid.Basic",
+        "Mathlib.Algebra.Field.Subfield.Basic",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Tauto"
+      ]
+    },
+    {
+      "module": "MonoidLanguage",
+      "imports": [
+        "TraceGraphs"
+      ]
+    },
+    {
+      "module": "FiniteSums",
+      "imports": [
+        "MonoidLanguage"
+      ]
+    },
+    {
+      "module": "MonomialSums",
+      "imports": [
+        "FiniteSums"
       ]
     },
     {
@@ -40,8 +82,92 @@
         "Mathlib.Tactic.Choose",
         "Mathlib.Tactic.Ring",
         "Mathlib.Tactic.NormNum",
-        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Linarith"
+      ]
+    },
+    {
+      "module": "TraceCriterion",
+      "imports": [
+        "MonomialSums",
+        "DyadicTrace"
+      ]
+    },
+    {
+      "module": "BinaryCarry",
+      "imports": [
+        "TraceCriterion"
+      ]
+    },
+    {
+      "module": "BinaryCriterion",
+      "imports": [
+        "BinaryCarry"
+      ]
+    },
+    {
+      "module": "IntegerBinary",
+      "imports": [
+        "BinaryCriterion",
+        "Mathlib.Data.Nat.BitIndices",
         "Mathlib.Combinatorics.Colex"
+      ]
+    },
+    {
+      "module": "IndependentDirections",
+      "imports": [
+        "IntegerBinary",
+        "Mathlib.LinearAlgebra.LinearIndependent.Lemmas"
+      ]
+    },
+    {
+      "module": "AgreedFractions",
+      "imports": [
+        "TraceCriterion",
+        "Mathlib.Tactic.FieldSimp"
+      ]
+    },
+    {
+      "module": "FieldCorrespondence",
+      "imports": [
+        "AgreedFractions"
+      ]
+    },
+    {
+      "module": "FieldExtension",
+      "imports": [
+        "FieldCorrespondence"
+      ]
+    },
+    {
+      "module": "NamedElements",
+      "imports": [
+        "FieldExtension"
+      ]
+    },
+    {
+      "module": "CoefficientBasis",
+      "imports": [
+        "NamedElements",
+        "Mathlib.LinearAlgebra.Dual.Lemmas"
+      ]
+    },
+    {
+      "module": "ParameterCriterion",
+      "imports": [
+        "CoefficientBasis"
+      ]
+    },
+    {
+      "module": "DyadicPowers",
+      "imports": [
+        "IndependentDirections",
+        "ParameterCriterion"
+      ]
+    },
+    {
+      "module": "ComplexParameters",
+      "imports": [
+        "DyadicPowers"
       ]
     },
     {
@@ -51,17 +177,163 @@
       ]
     },
     {
-      "module": "ComplexParameters",
+      "module": "LaurentDirections",
       "imports": [
-        "DyadicTrace",
-        "Mathlib.LinearAlgebra.Dual.Lemmas"
+        "IntegerBinary",
+        "Mathlib.RingTheory.Algebraic.Basic",
+        "Mathlib.LinearAlgebra.LinearIndependent.Lemmas",
+        "Mathlib.Algebra.Polynomial.Eval.Coeff"
+      ]
+    },
+    {
+      "module": "LaurentMonoids",
+      "imports": [
+        "LaurentDirections",
+        "IndependentDirections"
+      ]
+    },
+    {
+      "module": "SignedRelations",
+      "imports": [
+        "FieldExtension"
+      ]
+    },
+    {
+      "module": "FiniteGenerators",
+      "imports": [
+        "Mathlib.GroupTheory.Finiteness",
+        "Mathlib.Algebra.Group.Submonoid.Membership",
+        "Mathlib.Algebra.Group.Units.Basic",
+        "Mathlib.Data.Set.Finite.Lattice"
+      ]
+    },
+    {
+      "module": "GeneratorTests",
+      "imports": [
+        "FiniteGenerators",
+        "MonoidLanguage"
+      ]
+    },
+    {
+      "module": "GeneratorOrbit",
+      "imports": [
+        "GeneratorTests"
+      ]
+    },
+    {
+      "module": "OrbitFormula",
+      "imports": [
+        "GeneratorOrbit"
+      ]
+    },
+    {
+      "module": "OrbitBlocks",
+      "imports": [
+        "SignedRelations",
+        "OrbitFormula"
+      ]
+    },
+    {
+      "module": "MinimalCover",
+      "imports": [
+        "OrbitBlocks"
+      ]
+    },
+    {
+      "module": "FiniteCriterion",
+      "imports": [
+        "MinimalCover"
+      ]
+    },
+    {
+      "module": "UnitEquation",
+      "imports": [
+        "SignedRelations"
+      ]
+    },
+    {
+      "module": "RigidCriterion",
+      "imports": [
+        "ParameterCriterion",
+        "FiniteCriterion",
+        "UnitEquation"
+      ]
+    },
+    {
+      "module": "BinarySymmetry",
+      "imports": [
+        "LaurentMonoids",
+        "RigidCriterion"
+      ]
+    },
+    {
+      "module": "BoundaryTwist",
+      "imports": [
+        "BinarySymmetry"
+      ]
+    },
+    {
+      "module": "FiniteSeparation",
+      "imports": [
+        "TraceGraphs",
+        "Mathlib.Order.Filter.FilterProduct",
+        "Mathlib.Order.Filter.AtTopBot.Finset"
+      ]
+    },
+    {
+      "module": "GermAgreement",
+      "imports": [
+        "FieldCorrespondence",
+        "FiniteSeparation"
+      ]
+    },
+    {
+      "module": "UltraCriterion",
+      "imports": [
+        "GermAgreement"
+      ]
+    },
+    {
+      "module": "SequenceTest",
+      "imports": [
+        "UltraCriterion",
+        "Mathlib.ModelTheory.Encoding"
+      ]
+    },
+    {
+      "module": "ProjectiveTypes",
+      "imports": [
+        "FiniteCriterion"
+      ]
+    },
+    {
+      "module": "ProjectiveField",
+      "imports": [
+        "ProjectiveTypes"
+      ]
+    },
+    {
+      "module": "TypeIsolation",
+      "imports": [
+        "ProjectiveTypes"
+      ]
+    },
+    {
+      "module": "ProjectiveCriterion",
+      "imports": [
+        "ProjectiveField",
+        "TypeIsolation",
+        "UnitEquation"
       ]
     },
     {
       "module": "PowersOfTwo",
       "imports": [
         "ComplexParameters",
-        "ExponentExamples"
+        "ExponentExamples",
+        "BoundaryTwist",
+        "SequenceTest",
+        "ProjectiveCriterion"
       ]
     },
     {
@@ -78,25 +350,181 @@
     }
   ],
   "additional_theorems": [
-    "OMA.disproof",
-    "DyadicTrace.internalize",
-    "DyadicTrace.with_parameters",
-    "DyadicTrace.bounded",
-    "DyadicTrace.ambient",
+    "MonoidTrace.Defined.congr",
+    "MonoidTrace.Defined.neg",
+    "MonoidTrace.Defined.conj",
+    "MonoidTrace.Defined.allOf",
+    "MonoidTrace.Defined.disj",
+    "MonoidTrace.Defined.anyOf",
+    "MonoidTrace.Defined.trivial",
+    "MonoidTrace.Defined.bind",
+    "MonoidTrace.Defined.pull",
+    "MonoidTrace.Defined.diag",
+    "MonoidTrace.Graph.var",
+    "MonoidTrace.Graph.pull",
+    "MonoidTrace.Defined.substitute",
+    "MonoidTrace.Graph.combine",
+    "MonoidTrace.Graph.equal",
+    "MonoidTrace.Defined.symmetry",
+    "MonoidTrace.internal_mul",
+    "MonoidTrace.monomial_one",
+    "MonoidTrace.monomial_mul",
+    "MonoidTrace.Conservative.finite",
+    "MonoidTrace.field_add",
+    "MonoidTrace.field_zero",
+    "MonoidTrace.field_sum",
+    "MonoidTrace.Conservative.sums",
+    "MonoidTrace.Sums.compare",
+    "MonoidTrace.PositiveSum.zero",
+    "MonoidTrace.PositiveSum.single",
+    "MonoidTrace.PositiveSum.one",
+    "MonoidTrace.PositiveSum.add",
+    "MonoidTrace.PositiveSum.mul",
+    "MonoidTrace.PositiveSum.equal",
+    "MonoidTrace.PositiveSum.pull",
+    "MonoidTrace.PositiveSum.diff",
+    "MonoidTrace.Diff.var",
+    "MonoidTrace.Diff.pull",
+    "MonoidTrace.Diff.add",
+    "MonoidTrace.Diff.neg",
+    "MonoidTrace.Diff.mul",
+    "MonoidTrace.Diff.isZero",
+    "DyadicTrace.Expr.congr",
+    "DyadicTrace.Expr.sub",
+    "DyadicTrace.Expr.pow",
+    "DyadicTrace.Expr.sum",
+    "DyadicTrace.Expr.pull",
+    "DyadicTrace.Expr.fst",
+    "DyadicTrace.Expr.snd",
+    "DyadicTrace.BD.congr",
+    "DyadicTrace.BD.tru",
+    "DyadicTrace.BD.fls",
+    "DyadicTrace.BD.disj",
+    "DyadicTrace.BD.allD",
+    "DyadicTrace.BD.iAll",
+    "DyadicTrace.BD.iEx",
+    "DyadicTrace.BD.pull",
+    "DyadicTrace.BD.fst",
+    "DyadicTrace.PF.congr",
+    "DyadicTrace.PF.pull",
+    "DyadicTrace.PF.fst",
+    "DyadicTrace.PF.const",
+    "DyadicTrace.PF.var",
+    "DyadicTrace.PF.add",
+    "DyadicTrace.PF.neg",
+    "DyadicTrace.PF.sub",
+    "DyadicTrace.PF.mul",
+    "DyadicTrace.PF.one",
+    "DyadicTrace.PF.pow",
+    "DyadicTrace.PF.isZero",
+    "DyadicTrace.PF.less",
+    "DyadicTrace.PF.degree",
+    "DyadicTrace.Expr.poly",
+    "DyadicTrace.Expr.num",
+    "DyadicTrace.PF.deriv",
+    "DyadicTrace.cancel_degree",
+    "DyadicTrace.cancel_dvd",
+    "DyadicTrace.PF.divide",
+    "DyadicTrace.PF.hits",
+    "DyadicTrace.pivotTest",
     "DyadicTrace.projectRoots",
+    "DyadicTrace.Patch.nonempty",
+    "DyadicTrace.Patch.pull",
+    "DyadicTrace.Patch.fst",
+    "DyadicTrace.Patch.roots",
+    "DyadicTrace.Patch.yes",
+    "DyadicTrace.Patch.no",
+    "DyadicTrace.BD.view",
+    "DyadicTrace.BD.distinguish",
+    "DyadicTrace.Scan.neg",
+    "DyadicTrace.Scan.conj",
+    "DyadicTrace.Scan.someD",
+    "DyadicTrace.View.scan",
+    "DyadicTrace.View.pull",
+    "DyadicTrace.Few.shrink",
+    "DyadicTrace.few_roots",
     "DyadicTrace.View.cell",
+    "DyadicTrace.Survey.neg",
+    "DyadicTrace.Survey.conj",
+    "DyadicTrace.Survey.someD",
     "DyadicTrace.View.survey",
     "DyadicTrace.View.project",
+    "DyadicTrace.BD.someC",
+    "DyadicTrace.BD.eq",
+    "DyadicTrace.BD.imp",
+    "DyadicTrace.BD.allC",
+    "DyadicTrace.BD.membership",
+    "DyadicTrace.ambientTerm",
+    "DyadicTrace.ambientRel",
+    "DyadicTrace.termsOnSum",
+    "DyadicTrace.ambient",
+    "DyadicTrace.bounded",
     "DyadicTrace.traceBounded",
-    "DyadicTrace.normalize",
-    "DyadicTrace.totalEq",
-    "DyadicTrace.Diff.isZero",
-    "DyadicTrace.Combination.isZero",
-    "DyadicTrace.Combination.finiteSupport",
-    "DyadicTrace.Combination.cleared",
-    "DyadicTrace.Combination.component",
-    "DyadicTrace.Expr.parameters",
-    "DyadicTrace.BD.parameters",
+    "MonoidTrace.polynomial",
+    "MonoidTrace.Sums.translate",
+    "MonoidTrace.Sums.internalize",
+    "MonoidTrace.Binary.double_value",
+    "MonoidTrace.Binary.double_graph",
+    "MonoidTrace.Binary.supportSubset",
+    "MonoidTrace.Binary.supportEq",
+    "MonoidTrace.Binary.carry_total",
+    "MonoidTrace.Binary.reduce",
+    "MonoidTrace.Binary.totalEq",
+    "MonoidTrace.Dissociated.sums",
+    "MonoidTrace.Binary.shift",
+    "MonoidTrace.Binary.lift_inj",
+    "MonoidTrace.Binary.lifted_value",
+    "MonoidTrace.Binary.unique_binary",
+    "MonoidTrace.Binary.coordinate",
+    "MonoidTrace.Binary.decode",
+    "MonoidTrace.Binary.recover",
+    "MonoidTrace.Binary.dissociated",
+    "MonoidTrace.Agreement.ratio",
+    "MonoidTrace.Ratio.neg",
+    "MonoidTrace.Ratio.add",
+    "MonoidTrace.Ratio.mul",
+    "MonoidTrace.Ratio.inv",
+    "MonoidTrace.Ratio.vanish",
+    "MonoidTrace.Ratio.unique",
+    "MonoidTrace.Agreement.extend",
+    "MonoidTrace.on_generators",
+    "MonoidTrace.Agreement.onRange",
+    "MonoidTrace.Sums.extend",
+    "MonoidTrace.Extends.unique",
+    "MonoidTrace.Pointwise.graph",
+    "MonoidTrace.Diff.congr",
+    "MonoidTrace.IntegralConstant.frac",
+    "MonoidTrace.Pointwise.frac",
+    "MonoidTrace.Cleared.congr",
+    "MonoidTrace.Cleared.add",
+    "MonoidTrace.Diff.scaled",
+    "MonoidTrace.Cleared.test",
+    "MonoidTrace.PositiveSum.member",
+    "MonoidTrace.Diff.member",
+    "MonoidTrace.Diff.map_scaled",
+    "MonoidTrace.Diff.map_vanish",
+    "MonoidTrace.Combination.finiteSupport",
+    "MonoidTrace.Combination.cleared",
+    "MonoidTrace.Combination.component",
+    "MonoidTrace.Combination.isZero",
+    "MonoidTrace.Combination.congr",
+    "MonoidTrace.Combination.const",
+    "MonoidTrace.Combination.var",
+    "MonoidTrace.Combination.pull",
+    "MonoidTrace.Combination.mul_term",
+    "MonoidTrace.Combination.mul",
+    "MonoidTrace.Combination.neg",
+    "MonoidTrace.paramPolynomial",
+    "MonoidTrace.Sums.withCoefficients",
+    "MonoidTrace.Sums.parameters",
+    "MonoidTrace.Parameters.plain",
+    "MonoidTrace.Parameters.named",
+    "MonoidTrace.power_graph",
+    "MonoidTrace.dyadic_pointwise",
+    "DyadicTrace.dyadic_parameters",
+    "DyadicTrace.internalize",
+    "DyadicTrace.with_parameters",
+    "OMA.disproof",
     "ExponentPlane.project_iff",
     "ExponentPlane.liftScalar",
     "ExponentPlane.noLift",
@@ -105,11 +533,93 @@
     "ExponentPlane.beta_positive",
     "ExponentPlane.quotientSymmetry",
     "ExponentPlane.scale_projects",
-    "ExponentPlane.scale_injective",
     "ExponentPlane.nonzero",
+    "ExponentPlane.scale_injective",
     "ExponentPlane.scale_image",
     "ExponentPlane.scale_index",
     "ExponentPlane.approximants",
-    "ExponentPlane.twoPowers"
+    "ExponentPlane.twoPowers",
+    "MonoidTrace.laurent_independent",
+    "MonoidTrace.laurent_dissociated",
+    "MonoidTrace.boundary_two",
+    "MonoidTrace.boundary_subset",
+    "MonoidTrace.boundary_conservative",
+    "MonoidTrace.balance_zero",
+    "MonoidTrace.AutomorphismsExtend.preserve",
+    "MonoidTrace.val_ne",
+    "MonoidTrace.proportional.transfer",
+    "MonoidTrace.proportional.of_ratios",
+    "MonoidTrace.factor_left",
+    "MonoidTrace.generator_associate",
+    "MonoidTrace.atoms_finite",
+    "MonoidTrace.atoms_generate",
+    "MonoidTrace.unit_test",
+    "MonoidTrace.atom_test",
+    "MonoidTrace.SameType.apply",
+    "MonoidTrace.finite_test",
+    "MonoidTrace.same_listing_defined",
+    "MonoidTrace.atom_word",
+    "MonoidTrace.relation_defined",
+    "MonoidTrace.listing_orbit",
+    "MonoidTrace.Graph.transport",
+    "MonoidTrace.orbit_formula",
+    "MonoidTrace.nonzero_cancel",
+    "MonoidTrace.countable_of_fg",
+    "MonoidTrace.projective_of_orbit",
+    "MonoidTrace.projective_of_fg",
+    "MonoidTrace.block.vanish",
+    "MonoidTrace.cover_by_classes",
+    "MonoidTrace.finite_cover",
+    "MonoidTrace.balance_split",
+    "MonoidTrace.sdiff_lt",
+    "MonoidTrace.MinimalCover.define",
+    "MonoidTrace.MinimalCover.sums",
+    "MonoidTrace.balance_diff",
+    "MonoidTrace.Sums.minimal_test",
+    "MonoidTrace.trace_iff_extensions",
+    "MonoidTrace.sign_ne",
+    "MonoidTrace.scaled_sum",
+    "MonoidTrace.minimal.unit_equation",
+    "MonoidTrace.Pointwise.rigid",
+    "MonoidTrace.Rigid.extend",
+    "MonoidTrace.Pointwise.orbits",
+    "MonoidTrace.Dissociated.addition",
+    "MonoidTrace.binary_involution",
+    "MonoidTrace.Laurent.coordinates",
+    "MonoidTrace.Laurent.reverse",
+    "MonoidTrace.Laurent.nonrigid",
+    "MonoidTrace.defined_of_separates",
+    "MonoidTrace.SameAlong.transfer",
+    "MonoidTrace.defined_of_transfer",
+    "MonoidTrace.evalAlong_eq",
+    "MonoidTrace.evalAlong_zero",
+    "MonoidTrace.Sums.ultra_extend",
+    "MonoidTrace.Conservative.ultra",
+    "MonoidTrace.sum_germ",
+    "MonoidTrace.sum_test",
+    "MonoidTrace.UltraCriterion.sums",
+    "MonoidTrace.symbols_countable",
+    "MonoidTrace.defined_of_sequences",
+    "MonoidTrace.SequenceTest.sums",
+    "MonoidTrace.proportional.symm",
+    "MonoidTrace.proportional.restrict",
+    "MonoidTrace.proportional.normalize_eq",
+    "MonoidTrace.minimal_transport",
+    "MonoidTrace.Sums.algebraic",
+    "MonoidTrace.ProjectiveType.refl",
+    "MonoidTrace.ProjectiveType.trans",
+    "MonoidTrace.proportional.sameType",
+    "MonoidTrace.constant_homogeneous",
+    "MonoidTrace.ratio_homogeneous",
+    "MonoidTrace.Homogeneous.neg",
+    "MonoidTrace.Homogeneous.add",
+    "MonoidTrace.Homogeneous.mul",
+    "MonoidTrace.Homogeneous.vanish",
+    "MonoidTrace.Sums.match_ratios",
+    "MonoidTrace.separate_class",
+    "MonoidTrace.AlgebraicClass.isolate",
+    "MonoidTrace.cover_by_types",
+    "MonoidTrace.normalized_zero",
+    "MonoidTrace.Matched.transfer"
   ]
 }

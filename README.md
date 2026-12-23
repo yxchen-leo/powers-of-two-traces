@@ -1,6 +1,6 @@
 # Parameter-free traces on finitely generated multiplicative monoids
 
-**Chen Yanxi** · Revised 20 December 2026 · v1.1.0 · 12 pages
+**Chen Yanxi** · Revised 24 December 2026 · v1.2.0 · 15 pages
 
 [Read the paper](output/pdf/PowersOfTwo.pdf) · [TeX](paper/main.tex) · [Theorem map](docs/theorem-map.md) · [Lean proofs](lean/README.md) · [Verification record](verification/README.md)
 
@@ -21,9 +21,19 @@ The [Left to Solve statement](https://lefttosolve.com/p/mo-484017/) uses the par
 
 [Proof outline](docs/proof-outline.md) · [References and contributions](docs/contributions.md)
 
+## A test beyond finite generation
+
+For countable $D$, Theorem 8.2 tests the trace property in one ultrapower. Fix a nonprincipal ultrafilter on the natural numbers. Take two sequences of finite tuples which agree on each formula in the graphs along that ultrafilter. The test asks whether the two tuples in the ultrapower generate isomorphic subfields, with their coordinates matched in order.
+
+Theorem 8.5 gives a concrete separation. Let $t$ be transcendental over the rationals and let $J$ be any subgroup of the integers. Put
+
+$$D_J=\{2^m t^j : m\in\mathbb N,\ j\in\mathbb Z,\ m>0\ \text{or}\ j\in J\}.$$
+
+The parameter-free trace property holds. Reversing the second exponent preserves both graphs and moves $2t$, so the singleton of $2t$ becomes a new trace when complex parameters are allowed. This works even for $J=\{0\}$, when the monoid is infinitely generated.
+
 ## Formal coverage and reproduction
 
-In the graph language, Lean proves boundedness for an arbitrary countable predicate (Lemma 2.1) and the full parameter version of the trace theorem for nonnegative powers of two (Theorem 2.2). It also proves the arithmetic of the two-power equation and the maps of the exponent group in Example 7.6. Theorems 1.1 and 1.2 are proved in the manuscript. The [theorem map](docs/theorem-map.md) distinguishes the remaining written proofs from the 8 independent comparisons and 33 additional declarations checked with Lean 4.35.0.
+Lemma 2.1, Theorem 2.2 and the criteria and examples in Section 8 are formalized in the graph language. Theorem 1.1 is checked with the finite-ratio or Mann hypothesis explicit. The Lean proofs also cover the exponent calculations in Example 7.6 and the ordered-field unit equation. Challenge states the comparison targets independently and is outside the solution dependency graph. The manuscript supplies the application of the unit equation theorem and the general compatible-pair classification in Theorem 1.2. The [theorem map](docs/theorem-map.md) links the 29 independent comparisons and 271 further audited declarations to their proofs.
 
 ```sh
 python -B scripts/verify_all.py --quick

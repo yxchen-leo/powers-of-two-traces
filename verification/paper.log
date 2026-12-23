@@ -1,22 +1,24 @@
-PASS tectonic PowersOfTwo.pdf (130408 bytes)
+PASS tectonic PowersOfTwo.pdf (146886 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
-PASS tectonic PowersOfTwo.pdf (130408 bytes)
+PASS tectonic PowersOfTwo.pdf (146886 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
 PASS rebuilt the manuscript from a fresh ZIP extraction
-ZIP PowersOfTwo-arXiv.zip 32 files SHA256 d456a76c11e577463e86ee96c1943c5a6564ef7d267bff81800e0e6a9cff6f10
-
-Layout check using Poppler
-US Letter, 12 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
+ZIP PowersOfTwo-arXiv.zip 71 files SHA256 db18c6eec05a15255769bcbb0b1a2edabd885920b29a95f920e889fc698aa33c
+PASS manuscript and computations
+US Letter, 15 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
 01  28.75  28.40  48.15  25.40
-02  28.58  28.40  27.52  34.57
-03  28.58  28.40  27.52  32.28
-04  28.58  28.40  27.52  32.98
-05  28.58  28.40  27.52  46.04
-06  28.58  28.40  27.52  43.22
-07  28.58  28.40  27.52  37.75
+02  28.58  28.40  27.52  59.62
+03  28.58  28.40  27.52  36.51
+04  28.58  28.40  27.52  38.45
+05  28.58  28.40  27.52  34.04
+06  28.58  28.58  27.52  39.33
+07  28.58  28.40  27.52  34.22
 08  28.58  28.40  27.52  32.98
-09  28.58  28.40  27.52  33.34
-10  28.58  28.40  27.52  35.28
-11  28.58  28.40  27.52  34.92
-12  29.10  28.93  27.52  185.91
+09  28.58  28.40  27.52  44.10
+10  28.58  28.40  27.52  32.10
+11  28.75  28.40  27.52  41.27
+12  28.58  28.40  27.52  41.27
+13  28.58  28.40  27.52  39.33
+14  28.58  28.40  27.52  35.28
+15  28.75  28.58  27.52  139.35
 All page margins passed, including the running heads and page numbers.

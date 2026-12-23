@@ -176,30 +176,3 @@ $\Z\times k\Z$ of index $k$ coprime to $n!$. This is the construction
 in Proposition~\ref{prop:acl} for the given pair. The resulting
 sequence meets the hypotheses of Lemma~\ref{lem:pure}.
 \end{exmp}
-
-\section{Scope of the Lean proofs}\label{sec:formal}
-The formal question associated with \cite{MO} asks whether for some
-$n\ge0$ an ambient formula without parameters has a trace on
-$(2^\N)^n$ that no parameter-free formula in the two graphs defines.
-Both languages use equality and ternary graphs. Only the ambient
-language has a predicate for the powers of two. The Lean theorem
-\texttt{OMA.disproof} negates this existence assertion using
-\texttt{DyadicTrace.internalize}.
-
-The formal proof of Lemma~\ref{lem:bounded} uses the graph language
-and represents boundedness by closure under polynomial tests, Boolean
-operations and quantification over the given countable set.
-For Theorem~\ref{th:dyadic}, \texttt{DyadicTrace.with\_parameters}
-treats arbitrary complex parameters as a tuple of additional free
-variables. The internal formula has only the original $n$ free
-variables. Taking the additional tuple empty recovers the negation
-of the formal question, including when $n=0$.
-
-Lean also checks the calculation of $x^a+x^b=1$ for real $x\ge2$
-and integer exponents, and the exponent maps in
-Example~\ref{ex:nolift}, including the index and obstruction to
-lifting. The classification in Theorems~\ref{th:finite}
-and~\ref{th:main}, its group-theoretic and model-theoretic
-arguments in Sections~\ref{sec:ratios} to~\ref{sec:criterion-proof},
-and the applications of that classification in Section~\ref{sec:examples}
-are proved in the text.

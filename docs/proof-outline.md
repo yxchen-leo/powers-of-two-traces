@@ -18,6 +18,12 @@ Let $U$ be the units and $S$ the solutions of $x+y=1$ in $G^2$. For finite units
 
 An embedding of $G$ for each positive integer n induces an elementary self-embedding of the ultrapower under the hypotheses of Lemma 5.1. The index at n must be coprime to n!. One such family moves a chosen element outside $H$ through infinitely many images. Another realizes a compatible action on $H$. A polynomial dependence among lifts of a basis of $G/H$ then contradicts internal definability. Conversely, independence implies that all ratios in (3.1) for rational coefficients belong to $H$. By extendibility each compatible action permutes the complete list, so Lemma 4.1 removes the constants. Sections 6 and 7 give the conclusion and examples.
 
+## Countable monoids
+
+Section 8 starts with finite sum equalities of arbitrary lengths. For countable monoids boundedness makes these tests sufficient. To test parameter elimination one must also define each singleton internally. A failure of any sum test gives pairs of tuples agreeing on the first n graph formulas for each n, so a single nonprincipal ultrafilter detects it.
+
+With zero excluded and finitely many normalized ratios of minimal signed sums, projective types give a second criterion. Finite generation and finite units allow one to use definable orbits instead. The dyadic Laurent examples need no ratio hypothesis. Distinct finite subsets have distinct sums, so repeated binary carries suffice.
+
 ## Finite checks
 
 The [three experiments](../computations/README.md) illustrate binary carries, the exponent maps and finite splitting. Their inputs and exact counts are listed separately.
