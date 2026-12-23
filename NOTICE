@@ -1,5 +1,5 @@
 Parameter-free traces on finitely generated multiplicative monoids
-Lean sources of repository release v1.1.0
+Lean proofs adapted from the v1.2.0 development
 
 Copyright 2026 Chen Yanxi for the new material.
 The files in this snapshot are distributed under the Apache License,
@@ -11,9 +11,9 @@ See lean/UPSTREAM-NOTICE.txt for the original distribution notice.
 The graph definitions are based on the statement by deepqntm.
 The parameter-free proof adapts the contribution by yxchen-leo.
 The new modules generalize boundedness, eliminate complex parameters
-and formalize the exponent maps and two-power equation.
+and prove criteria for countable monoids and Laurent examples.
 https://github.com/lefttosolve2/open-math-agents/pull/187424
 https://github.com/lefttosolve2/open-math-agents/pull/303536
 
 Full source and development history
-https://github.com/yxchen-leo/powers-of-two-traces/tree/4124208a1538022c212820c50dfaa28692ac31c3
+https://github.com/yxchen-leo/powers-of-two-traces/tree/8f494f3c2e0fe6b6f027ff1bf329af09c0301ca3

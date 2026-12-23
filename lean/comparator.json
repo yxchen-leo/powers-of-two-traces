@@ -5,10 +5,11 @@
     "PowersOfTwoClaim.conservative",
     "PowersOfTwoClaim.withParameters",
     "PowersOfTwoClaim.countablePredicate",
-    "PowersOfTwoClaim.quotientMonoid",
-    "PowersOfTwoClaim.quotientAction",
-    "PowersOfTwoClaim.obstruction",
-    "PowersOfTwoClaim.finiteLifts"
+    "MonoidTrace.trace_iff_sequences",
+    "MonoidTrace.parameters_iff",
+    "MonoidTrace.mann_finite_units",
+    "MonoidTrace.mann_criterion",
+    "MonoidTrace.boundary_separation"
   ],
   "definition_names": [],
   "permitted_axioms": [

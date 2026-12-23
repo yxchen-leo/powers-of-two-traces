@@ -1,5 +1,5 @@
 name = "PowersOfTwoPaper"
-version = "1.1.0"
+version = "1.2.0"
 defaultTargets = ["Solution", "Audit"]
 
 [[require]]
@@ -9,7 +9,51 @@ rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 
 [[lean_lib]]
 name = "PowersOfTwo"
-roots = ["PowersSpec", "DyadicTrace", "ComplexParameters", "ExponentExamples", "PowersOfTwo"]
+roots = [
+  "PowersSpec",
+  "TraceGraphs",
+  "MonoidLanguage",
+  "FiniteSums",
+  "MonomialSums",
+  "DyadicTrace",
+  "TraceCriterion",
+  "BinaryCarry",
+  "BinaryCriterion",
+  "IntegerBinary",
+  "IndependentDirections",
+  "AgreedFractions",
+  "FieldCorrespondence",
+  "FieldExtension",
+  "NamedElements",
+  "CoefficientBasis",
+  "ParameterCriterion",
+  "DyadicPowers",
+  "ComplexParameters",
+  "ExponentExamples",
+  "LaurentDirections",
+  "LaurentMonoids",
+  "SignedRelations",
+  "FiniteGenerators",
+  "GeneratorTests",
+  "GeneratorOrbit",
+  "OrbitFormula",
+  "OrbitBlocks",
+  "MinimalCover",
+  "FiniteCriterion",
+  "UnitEquation",
+  "RigidCriterion",
+  "BinarySymmetry",
+  "BoundaryTwist",
+  "FiniteSeparation",
+  "GermAgreement",
+  "UltraCriterion",
+  "SequenceTest",
+  "ProjectiveTypes",
+  "ProjectiveField",
+  "TypeIsolation",
+  "ProjectiveCriterion",
+  "PowersOfTwo",
+]
 
 [[lean_lib]]
 name = "Challenge"
