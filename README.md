@@ -2,7 +2,7 @@
 
 **Chen Yanxi** · Revised 24 December 2026 · v1.2.0 · 15 pages
 
-[Read the paper](output/pdf/PowersOfTwo.pdf) · [TeX](paper/main.tex) · [Theorem map](docs/theorem-map.md) · [Lean proofs](lean/README.md) · [Verification record](verification/README.md)
+[Read the paper](output/pdf/PowersOfTwo.pdf) · [TeX](paper/main.tex) · [Theorem map](docs/theorem-map.md) · [Lean proofs](lean/README.md) · [Verification record](verification/README.md) · [Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000314&version=1)
 
 Let $D$ be a finitely generated multiplicative submonoid of the nonzero complex numbers. On $D$ we have equality and the two graphs $x+y=z$ and $xy=z$. A formula in the complex field can also quantify over points outside $D$ and test membership in $D$. Which monoids admit a definition in the two graphs for every such trace, with no parameters on either side?
 
@@ -32,6 +32,8 @@ $$D_J=\{2^m t^j : m\in\mathbb N,\ j\in\mathbb Z,\ m>0\ \text{or}\ j\in J\}.$$
 The parameter-free trace property holds. Reversing the second exponent preserves both graphs and moves $2t$, so the singleton of $2t$ becomes a new trace when complex parameters are allowed. This works even for $J=\{0\}$, when the monoid is infinitely generated.
 
 ## Formal coverage and reproduction
+
+[Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000314&version=1). The [registered list](https://github.com/yxchen-leo/powers-of-two-traces/blob/085615e4dd09794c29075f5b861566c45d4f4b6c/lean/comparator.json) at commit [`085615e4`](https://github.com/yxchen-leo/powers-of-two-traces/tree/085615e4dd09794c29075f5b861566c45d4f4b6c/lean) contains eight of the [29 comparison targets](lean/comparator.json) in this repository. It covers the powers-of-two result, the parameter version and selected monoid criteria. The general results keep the hypotheses given in their individual statements.
 
 Lemma 2.1, Theorem 2.2 and the criteria and examples in Section 8 are formalized in the graph language. Theorem 1.1 is checked with the finite-ratio or Mann hypothesis explicit. The Lean proofs also cover the exponent calculations in Example 7.6 and the ordered-field unit equation. Challenge states the comparison targets independently and is outside the solution dependency graph. The manuscript supplies the application of the unit equation theorem and the general compatible-pair classification in Theorem 1.2. The [theorem map](docs/theorem-map.md) links the 29 independent comparisons and 271 further audited declarations to their proofs.
 
